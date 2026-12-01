@@ -25,9 +25,14 @@ module.exports = {
         surface: {
           light: '#FFFFFF',
           'light-secondary': '#F7F8FA',
-          dark: '#0f172a',
-          'dark-secondary': '#1e293b',
-          'dark-card': '#1e293b',
+          dark: '#050507',
+          'dark-secondary': '#0d0d11',
+          'dark-card': '#121216',
+        },
+        slate: {
+          800: '#141418',
+          900: '#09090c',
+          950: '#040406',
         },
         medical: {
           red: '#E53935',
