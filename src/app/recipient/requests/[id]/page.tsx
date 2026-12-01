@@ -54,6 +54,8 @@ export default function RequestDetailsPage({ params }: { params: Promise<{ id: s
 
   useEffect(() => {
     refreshData();
+    const interval = setInterval(refreshData, 8000);
+    return () => clearInterval(interval);
   }, [requestId]);
 
   if (!request) {
@@ -126,8 +128,8 @@ export default function RequestDetailsPage({ params }: { params: Promise<{ id: s
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
-      {/* Back link */}
-      <div>
+      {/* Back link + Live Sync */}
+      <div className="flex items-center justify-between">
         <Link
           href="/recipient/dashboard"
           className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-500 hover:text-medical-red transition"
@@ -135,6 +137,10 @@ export default function RequestDetailsPage({ params }: { params: Promise<{ id: s
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Recipient Hub</span>
         </Link>
+        <span className="inline-flex items-center space-x-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span>Live Sync Active</span>
+        </span>
       </div>
 
       {/* Main Request Header */}

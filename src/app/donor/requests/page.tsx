@@ -40,7 +40,18 @@ export default function DonorIncomingRequestsPage() {
 
   useEffect(() => {
     refreshRequests();
+    const interval = setInterval(refreshRequests, 15000);
+    return () => clearInterval(interval);
   }, []);
+
+  // Calculate 90-day medical recovery cooldown if donor donated recently
+  const cooldownDaysRemaining = (() => {
+    if (!donor?.last_donation_date) return 0;
+    const last = new Date(donor.last_donation_date).getTime();
+    if (Number.isNaN(last)) return 0;
+    const daysSince = Math.floor((Date.now() - last) / (1000 * 60 * 60 * 24));
+    return daysSince < 90 ? 90 - daysSince : 0;
+  })();
 
   const filteredRequests = requests.filter((r) => {
     if (activeUrgencyFilter !== 'all' && r.urgency !== activeUrgencyFilter) {
@@ -117,6 +128,17 @@ export default function DonorIncomingRequestsPage() {
           ))}
         </div>
       </div>
+
+      {/* 90-Day Recovery Cooldown Notice */}
+      {cooldownDaysRemaining > 0 && (
+        <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start space-x-3 text-xs text-amber-800 dark:text-amber-300">
+          <Clock className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+          <div>
+            <span className="font-bold">Medical Recovery Cooldown Active ({cooldownDaysRemaining} days remaining): </span>
+            For your safety, whole-blood donors should wait at least 90 days between donations. You can still share requests with eligible friends or family.
+          </div>
+        </div>
+      )}
 
       {/* Requests Feed */}
       <div className="space-y-4">

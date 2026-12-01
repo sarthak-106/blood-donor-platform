@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Outfit } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { AuthProvider } from '@/context/AuthContext';
@@ -7,8 +7,10 @@ import { NotificationProvider } from '@/context/NotificationContext';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
+import { ServiceWorkerRegister } from '@/components/layout/ServiceWorkerRegister';
 
-const fontSans = Plus_Jakarta_Sans({
+const fontSans = Outfit({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
@@ -28,6 +30,21 @@ export const metadata: Metadata = {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
   },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://blood-donor-platform-2gef.vercel.app',
+    siteName: 'LifeLink',
+    title: 'LifeLink — Emergency Blood Matching & Donor Registry',
+    description:
+      'Connect with verified voluntary blood donors in real time. Emergency SOS dispatch, live donor tracking, and AI blood group guidance.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'LifeLink — Emergency Blood Matching & Donor Registry',
+    description:
+      'Connect with verified voluntary blood donors in real time. Emergency SOS dispatch, live donor tracking, and AI blood group guidance.',
+  },
 };
 
 export default function RootLayout({
@@ -42,9 +59,11 @@ export default function RootLayout({
           <LanguageProvider>
             <AuthProvider>
               <NotificationProvider>
+                <ServiceWorkerRegister />
                 <Navbar />
-                <main className="flex-1">{children}</main>
+                <main className="flex-1 pb-20 lg:pb-0">{children}</main>
                 <Footer />
+                <MobileBottomNav />
               </NotificationProvider>
             </AuthProvider>
           </LanguageProvider>

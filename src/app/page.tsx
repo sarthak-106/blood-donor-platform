@@ -53,6 +53,8 @@ export default function HomePage() {
 
   const featuredDonors = db.getDonors({ verifiedOnly: true }).slice(0, 3);
   const emergencyRequests = db.getBloodRequests({ urgency: 'Critical' });
+  const recentRequests = db.getBloodRequests().slice(0, 2);
+  const nextCamp = db.getDonationCamps()[0];
 
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -132,16 +134,81 @@ export default function HomePage() {
               <span>Zero Commercialization • 100% Free & Verified Voluntary Network</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#530404] dark:text-white tracking-tight leading-[1.12]">
               Every Drop Connects. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-rose-500 to-amber-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#BB2B29] via-[#D93836] to-[#530404] dark:from-[#EF4444] dark:via-[#ECA0A0] dark:to-amber-400">
                 Every Second Saves a Life.
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-[#530404]/75 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
               {t('heroSubtitle')}
             </p>
+          </div>
+
+          {/* Featured Blood Donation Drive Banner + Services Pill Row (Inspired by LifeLink Mobile Aesthetic) */}
+          <div className="mt-8 max-w-4xl mx-auto space-y-6">
+            <Link
+              href="/camps"
+              className="block rounded-3xl bg-gradient-to-r from-[#BB2B29] via-[#A62321] to-[#530404] p-5 sm:p-7 text-white shadow-xl shadow-[#530404]/20 hover:shadow-2xl transition-all group relative overflow-hidden"
+            >
+              <div className="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-[#ECA0A0]/15 blur-xl pointer-events-none" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+                <div className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+                    <Droplet className="w-3.5 h-3.5 fill-current" />
+                    <span>Easy To Save People</span>
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+                    Blood Donation Drive
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#FFE8E8]/90 max-w-md">
+                    15 minutes is all that is needed to save someone&apos;s life. Join a verified drive near you.
+                  </p>
+                </div>
+                <div className="inline-flex items-center space-x-2 bg-white text-[#BB2B29] font-extrabold text-xs px-4 py-2.5 rounded-full shadow-md group-hover:scale-105 transition-transform self-start sm:self-center shrink-0">
+                  <span>Explore Drives</span>
+                  <ArrowRight className="w-4 h-4" />
+                </div>
+              </div>
+            </Link>
+
+            {/* Services Pill Strip */}
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between px-1">
+                <h3 className="text-sm font-extrabold text-[#530404] dark:text-white tracking-tight">
+                  Services
+                </h3>
+                <Link href="/find-donor" className="text-xs font-semibold text-[#530404]/70 dark:text-slate-400 hover:text-[#BB2B29]">
+                  View all
+                </Link>
+              </div>
+              <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+                {[
+                  { label: 'Find Donor', href: '/find-donor', icon: Search },
+                  { label: 'Donate', href: '/auth?mode=register&role=donor', icon: Droplet },
+                  { label: 'Blood Banks', href: '/blood-banks', icon: Building2 },
+                  { label: 'AI Guide', href: '/blood-recognition', icon: Sparkles },
+                  { label: 'Emergency SOS', href: '/recipient/emergency-sos', icon: Zap },
+                ].map((srv) => {
+                  const Icon = srv.icon;
+                  return (
+                    <Link
+                      key={srv.label}
+                      href={srv.href}
+                      className="shrink-0 inline-flex items-center space-x-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/25 dark:border-slate-800 hover:border-[#BB2B29] transition shadow-sm group"
+                    >
+                      <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ECA0A0] to-[#BB2B29] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <span className="text-xs font-bold text-[#530404] dark:text-slate-200 whitespace-nowrap">
+                        {srv.label}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Glassmorphic Search Command Center */}
@@ -324,7 +391,73 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. ACTIVE EMERGENCY SOS BROADCAST TICKER */}
+      {/* 2. NEXT DONATION & LIVE REQUESTS (Reference Card Aesthetic) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Next Donation Card */}
+          <div className="lg:col-span-5 space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-black text-[#530404] dark:text-white">Next Donation</h2>
+              <Link href="/camps" className="text-xs font-semibold text-[#530404]/70 dark:text-slate-400 hover:text-[#BB2B29]">
+                All Camps
+              </Link>
+            </div>
+            <Link
+              href="/camps"
+              className="flex items-center justify-between gap-4 rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/30 dark:border-slate-800 p-6 shadow-sm hover:border-[#BB2B29] transition group h-[calc(100%-2rem)]"
+            >
+              <div className="space-y-2">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#BB2B29] bg-white/80 dark:bg-red-950/60 px-2.5 py-0.5 rounded-full">
+                  Upcoming Drive
+                </span>
+                <h3 className="text-lg sm:text-xl font-black uppercase text-[#530404] dark:text-white leading-snug">
+                  {nextCamp ? nextCamp.title : 'Community Health Center'}
+                </h3>
+                <p className="text-xs text-[#530404]/80 dark:text-slate-400 flex items-center gap-1.5 font-medium">
+                  <Clock className="w-3.5 h-3.5 text-[#BB2B29]" />
+                  <span>{nextCamp ? `${nextCamp.date} | ${nextCamp.time}` : 'Every Weekend | 10:00 AM'}</span>
+                </p>
+              </div>
+              <div className="w-16 h-16 rounded-2xl bg-white/80 dark:bg-slate-800 border border-[#530404]/20 dark:border-slate-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <Droplet className="w-8 h-8 text-[#BB2B29] fill-current" />
+              </div>
+            </Link>
+          </div>
+
+          {/* Live Requests List */}
+          <div className="lg:col-span-7 space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-black text-[#530404] dark:text-white">Requests</h2>
+              <Link href="/donor/requests" className="text-xs font-semibold text-[#530404]/70 dark:text-slate-400 hover:text-[#BB2B29]">
+                View all
+              </Link>
+            </div>
+            <div className="space-y-3">
+              {(recentRequests.length > 0 ? recentRequests : emergencyRequests).slice(0, 2).map((req) => (
+                <Link
+                  key={req.id}
+                  href={`/recipient/requests/${req.id}`}
+                  className="flex items-center justify-between gap-4 rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/25 dark:border-slate-800 px-5 py-4 shadow-sm hover:border-[#BB2B29] transition"
+                >
+                  <div className="space-y-1 min-w-0">
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#530404] dark:text-white truncate">
+                      {req.hospital}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#530404]/80 dark:text-slate-400">
+                      Blood Type : <span className="font-black text-[#BB2B29]">{req.blood_group}</span> • {req.city}
+                    </p>
+                  </div>
+                  <span className="shrink-0 px-4 py-1.5 rounded-full bg-[#BB2B29] text-white text-xs font-extrabold shadow-sm">
+                    {req.urgency}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. ACTIVE EMERGENCY SOS BROADCAST TICKER */}
       {emergencyRequests.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-gradient-to-r from-red-600 via-rose-600 to-red-700 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
