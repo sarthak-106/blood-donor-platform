@@ -16,9 +16,11 @@ export const Footer: React.FC = () => {
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-red-600 to-red-500 flex items-center justify-center text-white shadow-md shadow-red-500/20 p-1">
-                <img src="/logo.svg" alt="LifeLink Logo" className="w-full h-full" />
-              </div>
+              <img
+                src="/logo.svg"
+                alt="LifeLink Logo"
+                className="w-9 h-9 rounded-xl shadow-md shadow-red-500/20"
+              />
               <span className="font-black text-xl text-white tracking-tight">
                 Life<span className="text-medical-red">Link</span>
               </span>

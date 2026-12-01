@@ -1277,9 +1277,11 @@ function AuthPageContent() {
 
         {/* Header */}
         <div className="text-center mb-8 space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-red-600 to-red-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-red-500/30 p-2">
-            <img src="/logo.svg" alt="LifeLink Logo" className="w-full h-full" />
-          </div>
+          <img
+            src="/logo.svg"
+            alt="LifeLink Logo"
+            className="w-14 h-14 rounded-2xl mx-auto shadow-lg shadow-red-500/30"
+          />
           <div>
             <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
               Life<span className="text-[#E53935]">Link</span>

@@ -83,9 +83,11 @@ export const Navbar: React.FC = () => {
             {/* Logo */}
             <div className="flex items-center space-x-3">
               <Link href="/" className="flex items-center space-x-2.5 group">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-red-500 flex items-center justify-center text-white shadow-md shadow-red-500/20 group-hover:scale-105 transition-transform duration-200">
-                  <img src="/logo.svg" alt="LifeLink Logo" className="w-7 h-7" />
-                </div>
+                <img
+                  src="/logo.svg"
+                  alt="LifeLink Logo"
+                  className="w-10 h-10 rounded-xl shadow-md shadow-red-500/20 group-hover:scale-105 transition-transform duration-200"
+                />
                 <div className="flex flex-col">
                   <div className="flex items-center space-x-1">
                     <span className="font-black text-lg text-slate-900 dark:text-white tracking-tight">

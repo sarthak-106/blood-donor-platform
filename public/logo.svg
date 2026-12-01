@@ -1,32 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="lifelink-grad" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF5252" />
-      <stop offset="100%" stop-color="#C62828" />
-    </linearGradient>
-    <linearGradient id="lifelink-glow" x1="20" y1="16" x2="44" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
-      <stop offset="100%" stop-color="#FFEBEE" stop-opacity="0.92" />
+    <linearGradient id="lifelink-tile-grad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#B91C1C" />
     </linearGradient>
   </defs>
-  <!-- Outer blood drop -->
+  <rect width="64" height="64" rx="16" fill="url(#lifelink-tile-grad)" />
   <path
-    d="M32 5C32 5 11 26.5 11 40.5C11 52.098 20.402 60 32 60C43.598 60 53 52.098 53 40.5C53 26.5 32 5 32 5Z"
-    fill="url(#lifelink-grad)"
-  />
-  <!-- Subtle highlight -->
-  <path
-    d="M23 23C19.5 28.5 17 34.5 17 40.5C17 44.5 18.5 48 21 50.5"
+    d="M32 11C32 11 16 28 16 38.5C16 47.06 23.163 54 32 54C40.837 54 48 47.06 48 38.5C48 28 32 11 32 11Z"
+    fill="white"
+    fill-opacity="0.18"
     stroke="white"
-    stroke-opacity="0.28"
     stroke-width="2.5"
-    stroke-linecap="round"
+    stroke-linejoin="round"
   />
-  <!-- Heartbeat / LifeLink pulse inside drop -->
   <path
-    d="M16 40H23.5L27 32L32 47L36.5 36.5L39.5 40H48"
-    stroke="url(#lifelink-glow)"
-    stroke-width="3.2"
+    d="M20 39H25.5L28.5 32L32.5 44.5L36 36.5L38.5 39H44"
+    stroke="white"
+    stroke-width="2.8"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
