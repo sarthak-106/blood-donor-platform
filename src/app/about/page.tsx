@@ -6,7 +6,7 @@ import { MEDICAL_SAFETY_DISCLAIMER } from '@/lib/compatibility';
 
 export const metadata: Metadata = {
   title: 'About Our Mission',
-  description: 'Learn about the humanitarian mission and clinical verification standards powering BloodDonor Platform.',
+  description: 'Learn about the humanitarian mission and clinical verification standards powering LifeLink.',
 };
 
 export default function AboutPage() {
@@ -23,7 +23,7 @@ export default function AboutPage() {
           Bridging the Critical Gap in Emergency Blood Supply
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          We built the Blood Donor Finder & AI Recognition Platform to ensure no patient ever faces a preventable delay in urgent transfusion care.
+          We built LifeLink to ensure no patient ever faces a preventable delay in urgent transfusion care.
         </p>
       </div>
 

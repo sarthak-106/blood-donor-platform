@@ -84,19 +84,19 @@ export const Navbar: React.FC = () => {
             <div className="flex items-center space-x-3">
               <Link href="/" className="flex items-center space-x-2.5 group">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-red-500 flex items-center justify-center text-white shadow-md shadow-red-500/20 group-hover:scale-105 transition-transform duration-200">
-                  <Droplet className="w-6 h-6 fill-current text-white" />
+                  <img src="/logo.svg" alt="LifeLink Logo" className="w-7 h-7" />
                 </div>
                 <div className="flex flex-col">
                   <div className="flex items-center space-x-1">
                     <span className="font-black text-lg text-slate-900 dark:text-white tracking-tight">
-                      Blood<span className="text-medical-red">Donor</span>
+                      Life<span className="text-medical-red">Link</span>
                     </span>
                     <span className="text-[10px] bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 font-bold px-1.5 py-0.5 rounded-full">
                       PRO
                     </span>
                   </div>
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium -mt-1 hidden sm:block">
-                    Finder & AI Recognition
+                    Blood Donor Network
                   </span>
                 </div>
               </Link>

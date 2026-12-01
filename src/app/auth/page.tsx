@@ -759,9 +759,19 @@ function RecipientForm({
             className={inputCls(!!errors.quantity_units)} />
         </InputField>
         <InputField label="Required Date and Time" required error={errors.required_date}>
-          <input name="required_date" type="datetime-local"
-            min={new Date().toISOString().slice(0, 16)}
-            className={inputCls(!!errors.required_date)} />
+          <div className="relative">
+            <Calendar className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <input
+              name="required_date"
+              type="datetime-local"
+              min={new Date().toISOString().slice(0, 16)}
+              style={{ colorScheme: 'light dark' }}
+              className={cn(inputCls(!!errors.required_date), 'pl-9 cursor-pointer w-full')}
+              onClick={(e) => {
+                try { (e.currentTarget as any).showPicker?.(); } catch (_) {}
+              }}
+            />
+          </div>
         </InputField>
       </div>
 
@@ -1267,12 +1277,12 @@ function AuthPageContent() {
 
         {/* Header */}
         <div className="text-center mb-8 space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-[#E53935] text-white flex items-center justify-center mx-auto shadow-lg shadow-red-500/30">
-            <Droplet className="w-7 h-7 fill-current" />
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-red-600 to-red-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-red-500/30 p-2">
+            <img src="/logo.svg" alt="LifeLink Logo" className="w-full h-full" />
           </div>
           <div>
             <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-              Blood<span className="text-[#E53935]">Donor</span>
+              Life<span className="text-[#E53935]">Link</span>
             </h1>
             <p className="text-sm text-slate-500 mt-1">India's Verified Blood Donor Network</p>
           </div>

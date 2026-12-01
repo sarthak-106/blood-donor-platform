@@ -16,11 +16,11 @@ export const Footer: React.FC = () => {
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-medical-red flex items-center justify-center text-white shadow-md shadow-red-500/20">
-                <Droplet className="w-5 h-5 fill-current" />
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-red-600 to-red-500 flex items-center justify-center text-white shadow-md shadow-red-500/20 p-1">
+                <img src="/logo.svg" alt="LifeLink Logo" className="w-full h-full" />
               </div>
               <span className="font-black text-xl text-white tracking-tight">
-                Blood<span className="text-medical-red">Donor</span> Platform
+                Life<span className="text-medical-red">Link</span>
               </span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
@@ -124,7 +124,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom copyright */}
         <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 pt-4">
-          <p>© {new Date().getFullYear()} BloodDonor Platform. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} LifeLink. All rights reserved.</p>
           <div className="flex items-center space-x-2 mt-2 sm:mt-0">
             <span>Powered by Next.js & Tailwind CSS</span>
           </div>

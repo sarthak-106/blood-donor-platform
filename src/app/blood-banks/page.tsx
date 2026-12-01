@@ -31,7 +31,7 @@ export default function BloodBanksPage() {
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
-    document.title = 'Live Blood Bank Stock & 24x7 Storage Units | BloodDonor Platform';
+    document.title = 'Live Blood Bank Stock & 24x7 Storage Units | LifeLink';
   }, []);
 
   const allBanks = db.getBloodBanks();

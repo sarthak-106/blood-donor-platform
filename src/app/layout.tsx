@@ -17,13 +17,17 @@ const fontSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://blood-donor-platform-2gef.vercel.app'),
   title: {
-    default: 'BloodDonor Platform — Emergency Blood Matching & Donor Registry',
-    template: '%s | BloodDonor Platform',
+    default: 'LifeLink — Emergency Blood Matching & Donor Registry',
+    template: '%s | LifeLink',
   },
   description:
     'A centralized digital ecosystem connecting voluntary blood donors, patients, and healthcare networks with real-time transfusion compatibility, GPS discovery, and emergency SOS dispatch.',
-  keywords: ['blood donor', 'find blood', 'emergency blood SOS', 'blood compatibility', 'blood banks india'],
+  keywords: ['blood donor', 'find blood', 'emergency blood SOS', 'blood compatibility', 'blood banks india', 'LifeLink'],
   manifest: '/manifest.json',
+  icons: {
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({

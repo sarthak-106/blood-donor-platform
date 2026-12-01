@@ -5,7 +5,7 @@ import { MEDICAL_SAFETY_DISCLAIMER } from '@/lib/compatibility';
 
 export const metadata: Metadata = {
   title: 'Terms of Service & Clinical Protocols',
-  description: 'Terms of service, zero-commercialization agreement, and clinical responsibility protocols for BloodDonor Platform.',
+  description: 'Terms of service, zero-commercialization agreement, and clinical responsibility protocols for LifeLink.',
 };
 
 export default function TermsPage() {
@@ -41,7 +41,7 @@ export default function TermsPage() {
             1. Coordination Service Only
           </h2>
           <p>
-            The Blood Donor Finder platform operates purely as an information, discovery, and coordination conduit between voluntary donors, recipients, and hospital centers. The platform does not prescribe, authorize, or conduct medical transfusions.
+            LifeLink operates purely as an information, discovery, and coordination conduit between voluntary donors, recipients, and hospital centers. The platform does not prescribe, authorize, or conduct medical transfusions.
           </p>
         </section>
 

@@ -24,7 +24,7 @@ export default function BloodCompatibilityPage() {
   const [selectedDonor, setSelectedDonor] = useState<BloodGroup>('O-');
 
   useEffect(() => {
-    document.title = 'Blood Compatibility Matrix & Transfusion Simulator | BloodDonor Platform';
+    document.title = 'Blood Compatibility Matrix & Transfusion Simulator | LifeLink';
   }, []);
 
   const isCurrentPairCompatible = isBloodCompatible(

@@ -31,7 +31,7 @@ export default function DonationCampsPage() {
 
   useEffect(() => {
     refreshCamps();
-    document.title = 'Voluntary Blood Donation Camps & Community Drives | BloodDonor Platform';
+    document.title = 'Voluntary Blood Donation Camps & Community Drives | LifeLink';
     const saved = localStorage.getItem('rsvpd_camps');
     if (saved) {
       try {

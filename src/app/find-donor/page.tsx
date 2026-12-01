@@ -56,7 +56,7 @@ function FindDonorContent() {
   };
 
   useEffect(() => {
-    document.title = 'Find Verified Blood Donors | BloodDonor Platform';
+    document.title = 'Find Verified Blood Donors | LifeLink';
     refreshDonors();
   }, []);
 

@@ -32,7 +32,7 @@ export default function DonorQRProfilePage() {
   const donor = currentDonor || db.getDonorById('donor-1');
 
   useEffect(() => {
-    document.title = 'Donor Health Passport & Digital Verification Pass | BloodDonor Platform';
+    document.title = 'Donor Health Passport & Digital Verification Pass | LifeLink';
     if (donor) {
       const publicUrl = `${typeof window !== 'undefined' ? window.location.origin : ''}/donors/${donor.id}`;
       QRCode.toDataURL(publicUrl, {

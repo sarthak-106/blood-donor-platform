@@ -8,7 +8,7 @@ export default function FAQPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   useEffect(() => {
-    document.title = 'Frequently Asked Questions | BloodDonor Platform';
+    document.title = 'Frequently Asked Questions | LifeLink';
   }, []);
 
   const faqs = [
@@ -34,7 +34,7 @@ export default function FAQPage() {
     },
     {
       q: 'Are any fees involved in using the platform?',
-      a: 'No. The Blood Donor Finder platform is 100% free and voluntary. Buying or selling human blood is strictly illegal under the Drugs & Cosmetics Act, 1940 and is absolutely prohibited on this platform.',
+      a: 'No. LifeLink is 100% free and voluntary. Buying or selling human blood is strictly illegal under the Drugs & Cosmetics Act, 1940 and is absolutely prohibited on this platform.',
     },
     {
       q: 'Which cities are currently covered?',

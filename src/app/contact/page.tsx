@@ -12,7 +12,7 @@ export default function ContactPage() {
   const [isSent, setIsSent] = useState(false);
 
   useEffect(() => {
-    document.title = 'Contact Support & Hospital Integration | BloodDonor Platform';
+    document.title = 'Contact Support & Hospital Integration | LifeLink';
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {

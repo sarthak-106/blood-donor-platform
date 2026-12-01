@@ -47,7 +47,7 @@ export default function CommunityPage() {
 
   useEffect(() => {
     refreshCommunity();
-    document.title = 'Community Leaderboards & Gratitude Wall | BloodDonor Platform';
+    document.title = 'Community Leaderboards & Gratitude Wall | LifeLink';
   }, []);
 
   const handleLike = (id: string) => {
