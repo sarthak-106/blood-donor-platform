@@ -423,9 +423,11 @@ export default function HomePage() {
                   <span>{nextCamp ? `${nextCamp.date} | ${nextCamp.time}` : 'Every Weekend | 10:00 AM'}</span>
                 </p>
               </div>
-              <div className="w-16 h-16 rounded-2xl bg-white/80 dark:bg-slate-800 border border-[#530404]/20 dark:border-slate-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                <Droplet className="w-8 h-8 text-[#BB2B29] fill-current" />
-              </div>
+              <img
+                src="/camp-card.jpg"
+                alt="Voluntary Blood Donation"
+                className="w-24 h-24 rounded-2xl object-cover border border-[#530404]/20 dark:border-slate-700 shrink-0 group-hover:scale-105 transition-transform shadow-sm"
+              />
             </Link>
           </div>
 
@@ -622,34 +624,27 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-sm bg-slate-800/80 backdrop-blur-md rounded-2xl p-5 border border-slate-700 shadow-xl space-y-3">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-700">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-bold text-slate-200">AI Diagnostic Engine</span>
-                  </div>
-                  <span className="text-[10px] text-slate-400 font-mono">v2.4 Ready</span>
-                </div>
-                <div className="space-y-2 text-xs">
-                  <div className="p-2.5 rounded-lg bg-slate-900/60 flex items-center justify-between">
-                    <span className="text-slate-400">Antigen A Detection</span>
-                    <span className="text-emerald-400 font-mono font-bold">Positive (+)</span>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-slate-900/60 flex items-center justify-between">
-                    <span className="text-slate-400">Antigen B Detection</span>
-                    <span className="text-emerald-400 font-mono font-bold">Positive (+)</span>
-                  </div>
-                  <div className="p-2.5 rounded-lg bg-slate-900/60 flex items-center justify-between">
-                    <span className="text-slate-400">Rh (D) Factor</span>
-                    <span className="text-emerald-400 font-mono font-bold">Positive (+)</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-red-950/60 border border-red-800/80 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Classified Type</span>
-                      <span className="text-sm font-black text-red-400">Blood Group AB+</span>
+              <div className="w-full max-w-sm bg-slate-900/90 backdrop-blur-md rounded-3xl overflow-hidden border border-[#ECA0A0]/20 shadow-2xl">
+                <img
+                  src="/ai-guide-visual.jpg"
+                  alt="AI Blood Group & Lab Report Reader"
+                  className="w-full h-44 object-cover"
+                />
+                <div className="p-4 space-y-2 text-xs">
+                  <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="font-bold text-slate-200">Gemini AI Diagnostic Engine</span>
                     </div>
-                    <span className="text-[10px] bg-red-900 text-red-200 px-2 py-0.5 rounded font-bold">
-                      Universal Recipient
+                    <span className="text-[10px] text-slate-400 font-mono">Ready</span>
+                  </div>
+                  <div className="p-2.5 rounded-2xl bg-red-950/60 border border-red-800/70 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] text-slate-400 uppercase font-bold block">Instant Lab Parsing</span>
+                      <span className="text-xs font-black text-[#FFE8E8]">ABO &amp; Rh Factor Detection</span>
+                    </div>
+                    <span className="text-[10px] bg-[#BB2B29] text-white px-2.5 py-1 rounded-full font-bold">
+                      AI Powered
                     </span>
                   </div>
                 </div>
@@ -755,9 +750,13 @@ export default function HomePage() {
 
       {/* 7. CALL TO ACTION FOR DONORS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 via-rose-600 to-red-700 p-8 sm:p-14 text-white shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-8 border border-red-500/30">
-          <div className="absolute -top-24 -right-24 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-black/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#BB2B29] via-[#9E2220] to-[#530404] p-8 sm:p-14 text-white shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-8 border border-[#ECA0A0]/30">
+          <img
+            src="/cta-donor-banner.jpg"
+            alt="Join LifeLink Voluntary Donor Network"
+            className="absolute inset-0 w-full h-full object-cover object-right opacity-85 pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/90 via-[#BB2B29]/70 to-transparent pointer-events-none" />
 
           <div className="space-y-3 max-w-xl relative z-10">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-black">
