@@ -120,7 +120,7 @@ export default function BloodBanksPage() {
           </Link>
           <a
             href="tel:104"
-            className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-black text-xs shadow-md shadow-red-600/30 transition flex items-center space-x-1.5 hover:-translate-y-0.5 active:scale-95"
+            className="px-5 py-2.5 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-xs shadow-md shadow-[#530404]/25 transition flex items-center space-x-1.5 hover:-translate-y-0.5 active:scale-95"
           >
             <Phone className="w-4 h-4" />
             <span>National Helpline: 104</span>
@@ -331,7 +331,7 @@ export default function BloodBanksPage() {
               <div className="pt-3 border-t border-slate-100 dark:border-white/10 flex space-x-2">
                 <a
                   href={`tel:${bank.phone}`}
-                  className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs shadow-md shadow-red-600/25 hover:shadow-lg hover:shadow-red-600/40 transition-all flex items-center justify-center space-x-1.5 group-hover:scale-[1.01]"
+                  className="flex-1 py-2.5 px-4 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-bold text-xs shadow-md shadow-[#530404]/20 transition-all flex items-center justify-center space-x-1.5 group-hover:scale-[1.01]"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Now</span>

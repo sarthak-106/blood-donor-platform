@@ -222,7 +222,7 @@ export const Navbar: React.FC = () => {
               {/* Emergency SOS Quick Button */}
               <Link
                 href="/recipient/emergency-sos"
-                className="hidden sm:inline-flex items-center space-x-1.5 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-md shadow-red-500/25 transition-all hover:scale-105"
+                className="hidden sm:inline-flex items-center space-x-1.5 bg-[#BB2B29] hover:bg-[#9E2220] text-white text-xs font-bold px-4 py-2 rounded-full shadow-md shadow-[#530404]/25 transition-all hover:scale-105"
               >
                 <Zap className="w-4 h-4 fill-current animate-pulse" />
                 <span>{t('emergencySos')}</span>
@@ -233,9 +233,9 @@ export const Navbar: React.FC = () => {
                 <div className="flex items-center">
                   <Link
                     href="/auth"
-                    className="inline-flex items-center space-x-1.5 bg-white dark:bg-slate-800 text-medical-red hover:bg-red-50 dark:hover:bg-red-950/40 border border-medical-red/30 text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-sm"
+                    className="inline-flex items-center space-x-1.5 bg-[#FFE8E8] dark:bg-slate-800 text-[#530404] dark:text-white hover:bg-[#ECA0A0]/40 dark:hover:bg-red-950/40 border border-[#530404]/30 dark:border-slate-700 text-xs font-bold px-4 py-2 rounded-full transition shadow-sm"
                   >
-                    <User className="w-3.5 h-3.5" />
+                    <User className="w-3.5 h-3.5 text-[#BB2B29]" />
                     <span>{t('signIn')}</span>
                   </Link>
                 </div>
@@ -483,15 +483,15 @@ export const Navbar: React.FC = () => {
               <Link
                 href="/auth"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center space-x-2 bg-white dark:bg-slate-800 border border-medical-red/30 text-medical-red py-2.5 rounded-xl font-bold text-sm shadow-sm"
+                className="w-full flex items-center justify-center space-x-2 bg-[#FFE8E8] dark:bg-slate-800 border border-[#530404]/30 dark:border-slate-700 text-[#530404] dark:text-white py-2.5 rounded-full font-bold text-sm shadow-sm"
               >
-                <User className="w-4 h-4" />
+                <User className="w-4 h-4 text-[#BB2B29]" />
                 <span>{t('signIn')}</span>
               </Link>
               <Link
                 href="/recipient/emergency-sos"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center space-x-2 bg-medical-red text-white py-3 rounded-xl font-bold text-sm shadow-md"
+                className="w-full flex items-center justify-center space-x-2 bg-[#BB2B29] hover:bg-[#9E2220] text-white py-3 rounded-full font-bold text-sm shadow-md"
               >
                 <Zap className="w-4 h-4 fill-current" />
                 <span>{t('emergencySos')}</span>

@@ -1011,7 +1011,7 @@ function SignInForm({
             type="button"
             onClick={sendOtp}
             disabled={loading}
-            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-500/25 transition-all flex items-center justify-center gap-2 disabled:bg-slate-400 disabled:cursor-not-allowed hover:scale-[1.01]"
+            className="w-full py-3.5 rounded-full font-bold text-sm text-white bg-[#BB2B29] hover:bg-[#9E2220] shadow-lg shadow-[#530404]/25 transition-all flex items-center justify-center gap-2 disabled:bg-slate-400 disabled:cursor-not-allowed hover:scale-[1.01]"
           >
             {loading ? (
               <>
@@ -1062,7 +1062,7 @@ function SignInForm({
             type="button"
             onClick={verifyAndLogin}
             disabled={loading}
-            className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-500/25 transition-all flex items-center justify-center gap-2 disabled:bg-slate-400 disabled:cursor-not-allowed hover:scale-[1.01]"
+            className="w-full py-3.5 rounded-full font-bold text-sm text-white bg-[#BB2B29] hover:bg-[#9E2220] shadow-lg shadow-[#530404]/25 transition-all flex items-center justify-center gap-2 disabled:bg-slate-400 disabled:cursor-not-allowed hover:scale-[1.01]"
           >
             {loading ? (
               <>
@@ -1464,7 +1464,7 @@ function AuthPageContent() {
                 type="button"
                 onClick={handleRegisterConfirm}
                 disabled={loading}
-                className="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 shadow-lg shadow-red-500/25 transition-all flex items-center justify-center gap-2 disabled:bg-slate-400 disabled:cursor-not-allowed hover:scale-[1.01]"
+                className="w-full py-3.5 rounded-full font-bold text-sm text-white bg-[#BB2B29] hover:bg-[#9E2220] shadow-lg shadow-[#530404]/25 transition-all flex items-center justify-center gap-2 disabled:bg-slate-400 disabled:cursor-not-allowed hover:scale-[1.01]"
               >
                 {loading
                   ? <><Loader2 className="w-4 h-4 animate-spin" /> Verifying & Activating…</>

@@ -311,7 +311,7 @@ export default function HomePage() {
                   <div className="sm:col-span-5 sm:self-end">
                     <button
                       type="submit"
-                      className="w-full h-12 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-red-600/30 hover:shadow-red-600/50 transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-98 cursor-pointer"
+                      className="w-full h-12 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-[#530404]/25 transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-98 cursor-pointer"
                     >
                       <Search className="w-4 h-4" />
                       <span>{t('searchDonors')}</span>
@@ -480,9 +480,9 @@ export default function HomePage() {
               <div className="flex items-center space-x-3 shrink-0">
                 <Link
                   href={`/recipient/requests/${emergencyRequests[0].id}`}
-                  className="px-5 py-3 rounded-xl bg-white text-red-700 font-extrabold text-xs sm:text-sm hover:bg-red-50 shadow-md transition flex items-center space-x-2"
+                  className="px-5 py-3 rounded-full bg-[#FFE8E8] text-[#530404] font-extrabold text-xs sm:text-sm hover:bg-white shadow-md transition flex items-center space-x-2"
                 >
-                  <Heart className="w-4 h-4 fill-current" />
+                  <Heart className="w-4 h-4 fill-current text-[#BB2B29]" />
                   <span>Respond as Donor</span>
                 </Link>
               </div>
@@ -602,14 +602,14 @@ export default function HomePage() {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href="/blood-recognition"
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/30 transition flex items-center space-x-2"
+                  className="px-6 py-3 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-bold text-xs sm:text-sm shadow-lg shadow-[#530404]/30 transition flex items-center space-x-2"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>Launch Blood Group Guide</span>
                 </Link>
                 <Link
                   href="/about"
-                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition"
+                  className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition"
                 >
                   Medical Disclaimer
                 </Link>
@@ -770,13 +770,13 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-3.5 shrink-0 relative z-10">
             <Link
               href="/auth?mode=register&role=donor"
-              className="px-6 py-3.5 rounded-2xl bg-white text-red-700 hover:bg-red-50 font-black text-xs sm:text-sm shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
+              className="px-6 py-3.5 rounded-full bg-[#FFE8E8] text-[#530404] hover:bg-white font-black text-xs sm:text-sm shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
             >
               Register as Donor
             </Link>
             <Link
               href="/recipient/create-request"
-              className="px-6 py-3.5 rounded-2xl bg-black/30 hover:bg-black/40 text-white font-black text-xs sm:text-sm border border-white/20 backdrop-blur-md transition-all"
+              className="px-6 py-3.5 rounded-full bg-black/30 hover:bg-black/40 text-white font-black text-xs sm:text-sm border border-white/25 backdrop-blur-md transition-all"
             >
               Request Blood
             </Link>

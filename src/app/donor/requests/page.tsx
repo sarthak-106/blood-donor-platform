@@ -194,7 +194,7 @@ export default function DonorIncomingRequestsPage() {
                 <div className="flex items-center space-x-2 shrink-0">
                   <button
                     onClick={() => handleOpenActionModal(req.id, 'accept')}
-                    className="px-5 py-2.5 rounded-xl bg-medical-red hover:bg-red-700 text-white font-bold text-xs shadow-md transition flex items-center space-x-1.5"
+                    className="px-5 py-2.5 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-bold text-xs shadow-md transition flex items-center space-x-1.5"
                   >
                     <Heart className="w-3.5 h-3.5 fill-current" />
                     <span>Accept Request</span>

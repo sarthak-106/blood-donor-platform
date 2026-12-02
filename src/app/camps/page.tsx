@@ -85,7 +85,7 @@ export default function DonationCampsPage() {
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
               href="/eligibility"
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 text-white font-black text-xs shadow-lg shadow-red-600/40 transition-all flex items-center space-x-2"
+              className="px-5 py-3 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-xs shadow-lg shadow-[#530404]/30 transition-all flex items-center space-x-2"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Check Pre-Donation Eligibility First</span>

@@ -356,7 +356,7 @@ export default function BloodGroupGuidePage() {
                 <button
                   onClick={handleAnalyze}
                   disabled={isAnalyzing}
-                  className="w-full py-3 rounded-xl bg-medical-red hover:bg-red-700 disabled:opacity-75 text-white font-bold text-xs shadow-md transition flex items-center justify-center space-x-2"
+                  className="w-full py-3 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] disabled:opacity-75 text-white font-bold text-xs shadow-md transition flex items-center justify-center space-x-2"
                 >
                   {isAnalyzing ? (
                     <>
