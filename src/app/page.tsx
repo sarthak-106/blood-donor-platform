@@ -150,25 +150,30 @@ export default function HomePage() {
           <div className="mt-8 max-w-4xl mx-auto space-y-6">
             <Link
               href="/camps"
-              className="block rounded-3xl bg-gradient-to-r from-[#BB2B29] via-[#A62321] to-[#530404] p-5 sm:p-7 text-white shadow-xl shadow-[#530404]/20 hover:shadow-2xl transition-all group relative overflow-hidden"
+              className="block rounded-3xl bg-gradient-to-r from-[#530404] via-[#BB2B29] to-[#530404] p-6 sm:p-8 text-white shadow-xl shadow-[#530404]/25 hover:shadow-2xl transition-all group relative overflow-hidden min-h-[190px] sm:min-h-[220px] flex items-center"
             >
-              <div className="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-[#ECA0A0]/15 blur-xl pointer-events-none" />
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
-                <div className="space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+              <img
+                src="/hero-banner.jpg"
+                alt="LifeLink Blood Donation Drive"
+                className="absolute inset-0 w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/95 via-[#BB2B29]/75 to-transparent pointer-events-none" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10 w-full">
+                <div className="space-y-2 max-w-md">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full">
                     <Droplet className="w-3.5 h-3.5 fill-current" />
                     <span>Easy To Save People</span>
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
                     Blood Donation Drive
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#FFE8E8]/90 max-w-md">
+                  <p className="text-xs sm:text-sm text-[#FFE8E8]/95">
                     15 minutes is all that is needed to save someone&apos;s life. Join a verified drive near you.
                   </p>
                 </div>
-                <div className="inline-flex items-center space-x-2 bg-white text-[#BB2B29] font-extrabold text-xs px-4 py-2.5 rounded-full shadow-md group-hover:scale-105 transition-transform self-start sm:self-center shrink-0">
+                <div className="inline-flex items-center space-x-2 bg-[#FFE8E8] text-[#530404] font-extrabold text-xs px-5 py-3 rounded-full shadow-md group-hover:bg-white group-hover:scale-105 transition-all self-start sm:self-end shrink-0">
                   <span>Explore Drives</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 text-[#BB2B29]" />
                 </div>
               </div>
             </Link>
