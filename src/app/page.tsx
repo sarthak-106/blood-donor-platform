@@ -8,6 +8,8 @@ import { ALL_BLOOD_GROUPS, RBC_COMPATIBILITY } from '@/lib/compatibility';
 import { ALL_INDIA_STATES, getCitiesForState } from '@/lib/indiaLocations';
 import { BloodGroupBadge } from '@/components/blood/BloodGroupBadge';
 import { DonorCard } from '@/components/donors/DonorCard';
+import { Hero3DModel } from '@/components/hero/Hero3DModel';
+import { SplitText } from '@/components/ui/SplitText';
 import { db } from '@/lib/db';
 import { useLanguage } from '@/context/LanguageContext';
 import {
@@ -136,7 +138,7 @@ export default function HomePage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#530404] dark:text-white tracking-tight leading-[1.12]">
-              Every Drop Connects. <br />
+              <SplitText text="Every Drop Connects." /> <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#BB2B29] via-[#D93836] to-[#530404] dark:from-[#EF4444] dark:via-[#ECA0A0] dark:to-amber-400">
                 Every Second Saves a Life.
               </span>
@@ -147,37 +149,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Featured Blood Donation Drive Banner + Services Pill Row (Inspired by LifeLink Mobile Aesthetic) */}
+          {/* Interactive 3D Hero Model + Services Pill Row */}
           <div className="mt-8 max-w-4xl mx-auto space-y-6">
-            <Link
-              href="/camps"
-              className="block rounded-3xl bg-gradient-to-r from-[#530404] via-[#BB2B29] to-[#530404] p-6 sm:p-8 text-white shadow-xl shadow-[#530404]/25 hover:shadow-2xl transition-all group relative overflow-hidden min-h-[190px] sm:min-h-[220px] flex items-center"
-            >
-              <img
-                src="/hero-banner.jpg"
-                alt="LifeLink Blood Donation Drive"
-                className="absolute inset-0 w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/95 via-[#BB2B29]/75 to-transparent pointer-events-none" />
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10 w-full">
-                <div className="space-y-2 max-w-md">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full">
-                    <Droplet className="w-3.5 h-3.5 fill-current" />
-                    <span>Easy To Save People</span>
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-                    Blood Donation Drive
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#FFE8E8]/95">
-                    15 minutes is all that is needed to save someone&apos;s life. Join a verified drive near you.
-                  </p>
-                </div>
-                <div className="inline-flex items-center space-x-2 bg-[#FFE8E8] text-[#530404] font-extrabold text-xs px-5 py-3 rounded-full shadow-md group-hover:bg-white group-hover:scale-105 transition-all self-start sm:self-end shrink-0">
-                  <span>Explore Drives</span>
-                  <ArrowRight className="w-4 h-4 text-[#BB2B29]" />
-                </div>
-              </div>
-            </Link>
+            <Hero3DModel />
 
             {/* Services Pill Strip */}
             <div className="space-y-2.5">
@@ -417,10 +391,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. NEXT DONATION & LIVE REQUESTS (Reference Card Aesthetic) */}
+      {/* 2. NEXT DONATION (BLOOD DONATION DRIVE) & LIVE REQUESTS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Next Donation Card */}
+          {/* Next Donation / Blood Donation Drive Card */}
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-black text-[#530404] dark:text-white">Next Donation</h2>
@@ -430,24 +404,34 @@ export default function HomePage() {
             </div>
             <Link
               href="/camps"
-              className="flex items-center justify-between gap-4 rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/30 dark:border-slate-800 p-6 shadow-sm hover:border-[#BB2B29] transition group h-[calc(100%-2rem)]"
+              className="relative overflow-hidden flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#530404] via-[#BB2B29] to-[#530404] text-white p-6 shadow-lg hover:shadow-xl transition group h-[calc(100%-2rem)]"
             >
-              <div className="space-y-2">
-                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#BB2B29] bg-white/80 dark:bg-red-950/60 px-2.5 py-0.5 rounded-full">
-                  Upcoming Drive
+              <img
+                src="/hero-banner.jpg"
+                alt="Blood Donation Drive"
+                className="absolute inset-0 w-full h-full object-cover object-right opacity-85 group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/95 via-[#BB2B29]/75 to-transparent pointer-events-none" />
+              <div className="space-y-2 relative z-10">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 backdrop-blur-sm px-2.5 py-0.5 rounded-full">
+                  <Droplet className="w-3 h-3 fill-current" />
+                  <span>Blood Donation Drive</span>
                 </span>
-                <h3 className="text-lg sm:text-xl font-black uppercase text-[#530404] dark:text-white leading-snug">
+                <h3 className="text-lg sm:text-xl font-black uppercase text-white leading-snug">
                   {nextCamp ? nextCamp.title : 'Community Health Center'}
                 </h3>
-                <p className="text-xs text-[#530404]/80 dark:text-slate-400 flex items-center gap-1.5 font-medium">
-                  <Clock className="w-3.5 h-3.5 text-[#BB2B29]" />
+                <p className="text-xs text-[#FFE8E8]/90 flex items-center gap-1.5 font-medium">
+                  <Clock className="w-3.5 h-3.5 text-[#FFE8E8]" />
                   <span>{nextCamp ? `${nextCamp.date} | ${nextCamp.time}` : 'Every Weekend | 10:00 AM'}</span>
+                </p>
+                <p className="text-[11px] text-[#FFE8E8]/85 max-w-xs">
+                  15 minutes is all that is needed to save someone&apos;s life.
                 </p>
               </div>
               <img
                 src="/camp-card.jpg"
                 alt="Voluntary Blood Donation"
-                className="w-24 h-24 rounded-2xl object-cover border border-[#530404]/20 dark:border-slate-700 shrink-0 group-hover:scale-105 transition-transform shadow-sm"
+                className="relative z-10 w-20 h-20 rounded-2xl object-cover border border-white/30 shrink-0 group-hover:scale-105 transition-transform shadow-md hidden sm:block"
               />
             </Link>
           </div>
