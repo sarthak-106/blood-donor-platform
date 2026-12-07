@@ -14,17 +14,26 @@ export default function AboutPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       
       {/* Hero */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/60 text-medical-red text-xs font-bold">
-          <Heart className="w-3.5 h-3.5 fill-current" />
-          <span>Our Humanitarian Mission</span>
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/20 dark:border-slate-800 p-6 sm:p-10 shadow-sm">
+        <div className="md:col-span-7 space-y-3">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-red-950/60 text-[#BB2B29] text-xs font-bold">
+            <Heart className="w-3.5 h-3.5 fill-current" />
+            <span>Our Humanitarian Mission</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black text-[#530404] dark:text-white tracking-tight">
+            Bridging the Critical Gap in Emergency Blood Supply
+          </h1>
+          <p className="text-xs sm:text-sm text-[#530404]/80 dark:text-slate-300 leading-relaxed">
+            We built LifeLink to ensure no patient ever faces a preventable delay in urgent transfusion care.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-          Bridging the Critical Gap in Emergency Blood Supply
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          We built LifeLink to ensure no patient ever faces a preventable delay in urgent transfusion care.
-        </p>
+        <div className="md:col-span-5">
+          <img
+            src="/camp-card.jpg"
+            alt="LifeLink Humanitarian Mission"
+            className="w-full h-56 object-cover rounded-2xl border border-[#530404]/20 shadow-md"
+          />
+        </div>
       </div>
 
       {/* Core Principles Grid */}

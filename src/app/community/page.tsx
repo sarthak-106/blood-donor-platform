@@ -94,7 +94,13 @@ export default function CommunityPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-red-950 to-slate-900 text-white p-8 sm:p-12 border border-red-900/40 shadow-xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#530404] via-[#BB2B29] to-[#530404] text-white p-8 sm:p-12 border border-[#ECA0A0]/25 shadow-xl">
+        <img
+          src="/cta-donor-banner.jpg"
+          alt="LifeLink Wall of Gratitude"
+          className="absolute inset-0 w-full h-full object-cover object-right opacity-85 pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/95 via-[#BB2B29]/75 to-transparent pointer-events-none" />
         <div className="relative z-10 max-w-3xl space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-red-600/30 border border-red-500/40 text-red-200 text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -112,14 +118,14 @@ export default function CommunityPage() {
           <div className="pt-2 flex flex-wrap gap-3">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="px-5 py-2.5 rounded-xl bg-medical-red hover:bg-red-600 text-white font-bold text-xs shadow-lg shadow-red-600/40 transition flex items-center space-x-2"
+              className="px-5 py-2.5 rounded-full bg-[#FFE8E8] hover:bg-white text-[#530404] font-bold text-xs shadow-lg transition flex items-center space-x-2"
             >
-              <Heart className="w-4 h-4 fill-current" />
+              <Heart className="w-4 h-4 fill-current text-[#BB2B29]" />
               <span>Post a Thank You Message</span>
             </button>
             <Link
               href="/find-donor"
-              className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition flex items-center space-x-2"
+              className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/25 transition flex items-center space-x-2"
             >
               <Users className="w-4 h-4" />
               <span>Find Nearby Donors</span>

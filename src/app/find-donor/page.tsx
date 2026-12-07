@@ -188,17 +188,24 @@ function FindDonorContent() {
       
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
-        <div>
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/60 text-medical-red text-xs font-bold mb-2">
-            <Search className="w-3.5 h-3.5" />
-            <span>Real-time Donor Discovery Engine</span>
+        <div className="flex items-center gap-4">
+          <img
+            src="/camp-card.jpg"
+            alt="Find Verified Donors"
+            className="hidden sm:block w-16 h-16 rounded-2xl object-cover border border-[#530404]/25 shrink-0 shadow-sm"
+          />
+          <div>
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#FFE8E8] dark:bg-red-950/60 text-[#BB2B29] text-xs font-bold mb-2">
+              <Search className="w-3.5 h-3.5" />
+              <span>Real-time Donor Discovery Engine</span>
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-black text-[#530404] dark:text-white tracking-tight">
+              Find Blood Donors
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Search verified voluntary donors by blood type compatibility, metro proximity, and availability status.
+            </p>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-            Find Blood Donors
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Search verified voluntary donors by blood type compatibility, metro proximity, and availability status.
-          </p>
         </div>
 
         {/* View Mode Switcher & Quick Broadcast Button */}

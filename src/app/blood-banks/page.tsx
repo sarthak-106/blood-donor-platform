@@ -94,20 +94,27 @@ export default function BloodBanksPage() {
 
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200/80 dark:border-slate-800">
-        <div className="space-y-2 max-w-3xl">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-medical-red text-xs font-bold shadow-xs">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
-            </span>
-            <span>Real-Time Clinical Stock & Storage Hubs</span>
+        <div className="flex items-center gap-4 max-w-3xl">
+          <img
+            src="/ai-guide-visual.jpg"
+            alt="24x7 Blood Banks"
+            className="hidden sm:block w-20 h-20 rounded-2xl object-cover border border-[#530404]/25 shrink-0 shadow-md"
+          />
+          <div className="space-y-2">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-medical-red text-xs font-bold shadow-xs">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+              </span>
+              <span>Real-Time Clinical Stock &amp; Storage Hubs</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-black text-[#530404] dark:text-white tracking-tight leading-tight">
+              Verified Blood Banks &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#BB2B29] via-rose-500 to-amber-500">Live Stock Directory</span>
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+              Real-time blood unit availability across certified regional blood banks, apheresis centers, and 24x7 storage facilities in India.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-            Verified Blood Banks & <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-rose-500 to-amber-500">Live Stock Directory</span>
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-            Real-time blood unit availability across certified regional blood banks, apheresis centers, and 24x7 storage facilities in India.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">

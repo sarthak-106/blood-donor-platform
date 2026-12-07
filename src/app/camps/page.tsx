@@ -63,10 +63,14 @@ export default function DonationCampsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Header Banner with Ambient Mesh */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-rose-950 to-slate-900 text-white p-8 sm:p-12 border border-rose-900/40 shadow-2xl">
-        <div className="absolute -top-24 -right-24 w-80 h-80 bg-red-600/25 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-rose-700/20 rounded-full blur-3xl pointer-events-none" />
+      {/* Header Banner with Custom Visual */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#530404] via-[#BB2B29] to-[#530404] text-white p-8 sm:p-12 border border-[#ECA0A0]/25 shadow-2xl">
+        <img
+          src="/hero-banner.jpg"
+          alt="Voluntary Blood Donation Camps"
+          className="absolute inset-0 w-full h-full object-cover object-right opacity-85 pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/95 via-[#BB2B29]/75 to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-red-600/30 border border-red-500/40 text-red-200 text-xs font-black backdrop-blur-md shadow-xs">

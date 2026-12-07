@@ -219,17 +219,25 @@ export default function BloodGroupGuidePage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-red-100 dark:bg-red-950/80 text-medical-red text-xs font-bold">
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Educational Reference & Report Reader</span>
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#530404] via-[#BB2B29] to-[#530404] p-7 sm:p-10 text-white shadow-xl border border-[#ECA0A0]/25">
+        <img
+          src="/ai-guide-visual.jpg"
+          alt="AI Blood Group Guide"
+          className="absolute inset-0 w-full h-full object-cover object-right opacity-80 pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/95 via-[#530404]/80 to-transparent pointer-events-none" />
+        <div className="relative z-10 max-w-2xl space-y-3">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/15 text-[#FFE8E8] text-xs font-bold">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Educational Reference &amp; Gemini AI Report Reader</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
+            Blood Group Guide
+          </h1>
+          <p className="text-xs sm:text-sm text-[#FFE8E8]/90 leading-relaxed">
+            Upload your licensed laboratory blood test report to extract your documented blood group, or explore educational ABO and Rh compatibility standards.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-          Blood Group Guide
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Upload your licensed laboratory blood test report to extract your documented blood group, or explore educational ABO and Rh compatibility standards.
-        </p>
       </div>
 
       {/* Prominent Medical Warning Banner */}
