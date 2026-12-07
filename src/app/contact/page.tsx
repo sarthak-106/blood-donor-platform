@@ -41,6 +41,13 @@ export default function ContactPage() {
         
         {/* Contact Info */}
         <div className="md:col-span-5 space-y-4">
+          <div className="rounded-3xl overflow-hidden border border-[#530404]/20 dark:border-slate-800 shadow-sm">
+            <img
+              src="/hero-banner.jpg"
+              alt="LifeLink 24/7 Support"
+              className="w-full h-40 object-cover object-right"
+            />
+          </div>
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
             <h3 className="font-bold text-sm text-slate-900 dark:text-white">Emergency Support Hotlines</h3>
             

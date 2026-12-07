@@ -45,15 +45,23 @@ export default function FAQPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       
-      <div className="text-center space-y-2">
-        <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/60 text-medical-red text-xs font-bold">
-          <HelpCircle className="w-3.5 h-3.5" />
-          <span>Frequently Asked Questions</span>
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#530404] via-[#BB2B29] to-[#530404] p-7 sm:p-10 text-white shadow-xl border border-[#ECA0A0]/25">
+        <img
+          src="/cta-donor-banner.jpg"
+          alt="LifeLink FAQ"
+          className="absolute inset-0 w-full h-full object-cover object-right opacity-80 pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/95 via-[#530404]/80 to-transparent pointer-events-none" />
+        <div className="relative z-10 max-w-2xl space-y-2">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/15 text-[#FFE8E8] text-xs font-bold">
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>Frequently Asked Questions</span>
+          </div>
+          <h1 className="text-3xl font-black tracking-tight">
+            Blood Donation &amp; Platform FAQ
+          </h1>
+          <p className="text-xs sm:text-sm text-[#FFE8E8]/90">Everything you need to know about donating and requesting blood on LifeLink.</p>
         </div>
-        <h1 className="text-3xl font-black text-slate-900 dark:text-white">
-          Blood Donation & Platform FAQ
-        </h1>
-        <p className="text-xs text-slate-500">Everything you need to know about donating and requesting blood.</p>
       </div>
 
       <div className="space-y-3">

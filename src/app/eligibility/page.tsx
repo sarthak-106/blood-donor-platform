@@ -166,9 +166,11 @@ export default function EligibilityPage() {
       <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center p-4">
         <div className="max-w-lg w-full">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-500/10 border border-red-500/30 mb-4">
-              <CheckCircle2 className="w-10 h-10 text-red-400" />
-            </div>
+            <img
+              src="/camp-card.jpg"
+              alt="Pre-Donation Eligibility Check"
+              className="w-24 h-24 rounded-3xl object-cover mx-auto mb-4 border-2 border-[#BB2B29]/50 shadow-lg"
+            />
             <h1 className="text-3xl font-bold text-white mb-2">
               Pre-Donation Eligibility Check
             </h1>

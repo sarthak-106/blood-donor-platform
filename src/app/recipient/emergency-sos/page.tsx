@@ -301,8 +301,12 @@ export default function EmergencySOSPage() {
       </div>
 
       {/* Main SOS Box with Medical Crimson Theme */}
-      <div className="bg-gradient-to-br from-slate-900 via-red-950 to-slate-950 rounded-3xl p-6 sm:p-10 text-white border-2 border-red-600/80 shadow-2xl relative overflow-hidden">
-        
+      <div className="bg-gradient-to-br from-[#530404] via-red-950 to-slate-950 rounded-3xl p-6 sm:p-10 text-white border-2 border-[#BB2B29] shadow-2xl relative overflow-hidden">
+        <img
+          src="/hero-banner.jpg"
+          alt="Emergency SOS Dispatch"
+          className="absolute inset-0 w-full h-full object-cover object-right opacity-20 pointer-events-none"
+        />
         {/* Glow Background */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none" />
 
