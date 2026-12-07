@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BloodBank, BloodGroup } from '@/lib/types';
 import { ALL_BLOOD_GROUPS } from '@/lib/compatibility';
+import { ALL_INDIA_STATES, getCitiesForState, getStateForCity } from '@/lib/indiaLocations';
 import { BloodGroupBadge } from '@/components/blood/BloodGroupBadge';
 import { db } from '@/lib/db';
 import { useAuth } from '@/context/AuthContext';
@@ -25,7 +26,9 @@ import {
 
 export default function BloodBanksPage() {
   const { currentUser } = useAuth();
+  const [selectedState, setSelectedState] = useState<string>('All States');
   const [selectedCity, setSelectedCity] = useState<string>('All Cities');
+  const availableCities = getCitiesForState(selectedState);
   const [selectedGroup, setSelectedGroup] = useState<BloodGroup | 'All'>('All');
   const [is24x7Only, setIs24x7Only] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -38,6 +41,14 @@ export default function BloodBanksPage() {
 
   const filteredBanks = allBanks
     .filter((bank) => {
+      if (selectedState !== 'All States') {
+        const bankState = ((bank as any).state || getStateForCity(bank.city) || '').toLowerCase();
+        const stateCities = getCitiesForState(selectedState).map((c) => c.toLowerCase());
+        const matchesStateField = bankState.includes(selectedState.toLowerCase()) ||
+          (selectedState === 'Delhi (NCR)' && bankState.includes('delhi'));
+        const matchesStateCity = stateCities.some((c) => bank.city.toLowerCase().includes(c));
+        if (!matchesStateField && !matchesStateCity) return false;
+      }
       if (selectedCity !== 'All Cities' && !bank.city.toLowerCase().includes(selectedCity.toLowerCase())) {
         return false;
       }
@@ -139,31 +150,49 @@ export default function BloodBanksPage() {
       <div className="glass-panel rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-white/10 shadow-xl space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           {/* Search */}
-          <div className="sm:col-span-5 relative">
+          <div className="sm:col-span-4 relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search facility name, address, or service..."
+              placeholder="Search facility name, address..."
               className="w-full pl-10 pr-3 py-2.5 text-xs rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:ring-2 focus:ring-medical-red focus:outline-none shadow-inner"
             />
           </div>
 
-          {/* City Filter */}
-          <div className="sm:col-span-4">
+          {/* State Filter (28 States + Delhi NCR) */}
+          <div className="sm:col-span-3">
+            <select
+              value={selectedState}
+              onChange={(e) => {
+                setSelectedState(e.target.value);
+                setSelectedCity('All Cities');
+              }}
+              aria-label="Filter by State"
+              className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-white font-bold focus:ring-2 focus:ring-medical-red focus:outline-none cursor-pointer shadow-inner"
+            >
+              <option value="All States">All 28 States &amp; Delhi</option>
+              {ALL_INDIA_STATES.map((st) => (
+                <option key={st} value={st}>{st}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* City Filter (Narrowed by State) */}
+          <div className="sm:col-span-2">
             <select
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
+              aria-label="Filter by City"
               className="w-full px-3.5 py-2.5 text-xs rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-white font-bold focus:ring-2 focus:ring-medical-red focus:outline-none cursor-pointer shadow-inner"
             >
-              <option value="All Cities">All Indian Metropolitan Centers</option>
-              <option value="New Delhi">New Delhi (NCR)</option>
-              <option value="Mumbai">Mumbai</option>
-              <option value="Bengaluru">Bengaluru</option>
-              <option value="Pune">Pune</option>
-              <option value="Chennai">Chennai</option>
-              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="All Cities">
+                {selectedState === 'All States' ? 'All Cities' : `All in ${selectedState}`}
+              </option>
+              {availableCities.map((city) => (
+                <option key={city} value={city}>{city}</option>
+              ))}
             </select>
           </div>
 

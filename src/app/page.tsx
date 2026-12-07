@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { BloodGroup } from '@/lib/types';
 import { ALL_BLOOD_GROUPS, RBC_COMPATIBILITY } from '@/lib/compatibility';
+import { ALL_INDIA_STATES, getCitiesForState } from '@/lib/indiaLocations';
 import { BloodGroupBadge } from '@/components/blood/BloodGroupBadge';
 import { DonorCard } from '@/components/donors/DonorCard';
 import { db } from '@/lib/db';
@@ -44,8 +45,11 @@ export default function HomePage() {
   const router = useRouter();
   const { t } = useLanguage();
   const [selectedBloodGroup, setSelectedBloodGroup] = useState<BloodGroup | ''>('');
-  const [selectedCity, setSelectedCity] = useState('New Delhi');
+  const [selectedState, setSelectedState] = useState<string>('All States');
+  const [selectedCity, setSelectedCity] = useState('All Cities');
   const [includeCompatible, setIncludeCompatible] = useState(true);
+
+  const availableCities = getCitiesForState(selectedState);
 
   // Interactive quick compatibility preview on home
   const [compatBloodType, setCompatBloodType] = useState<BloodGroup>('O-');
@@ -58,15 +62,12 @@ export default function HomePage() {
 
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedBloodGroup) {
-      router.push(`/find-donor?city=${encodeURIComponent(selectedCity)}`);
-      return;
-    }
-    router.push(
-      `/find-donor?bloodGroup=${encodeURIComponent(selectedBloodGroup)}&city=${encodeURIComponent(
-        selectedCity
-      )}&compatible=${includeCompatible}`
-    );
+    const params = new URLSearchParams();
+    if (selectedBloodGroup) params.set('bloodGroup', selectedBloodGroup);
+    if (selectedState !== 'All States') params.set('state', selectedState);
+    if (selectedCity !== 'All Cities') params.set('city', selectedCity);
+    if (selectedBloodGroup) params.set('compatible', String(includeCompatible));
+    router.push(`/find-donor?${params.toString()}`);
   };
 
   return (
@@ -283,14 +284,37 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* 2. Location & Quick Search Action Grid */}
+                {/* 2. State, City & Quick Search Action Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center pt-2">
                   
-                  {/* City Location */}
-                  <div className="sm:col-span-7">
+                  {/* State Filter (28 States + Delhi NCR) */}
+                  <div className="sm:col-span-4">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+                      <MapPin className="w-4 h-4 text-[#BB2B29]" />
+                      <span>2. State (28 States)</span>
+                    </label>
+                    <div className="flex items-center space-x-2 bg-white/90 dark:bg-slate-800/90 rounded-2xl px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 shadow-inner">
+                      <select
+                        value={selectedState}
+                        onChange={(e) => {
+                          setSelectedState(e.target.value);
+                          setSelectedCity('All Cities');
+                        }}
+                        className="w-full bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
+                      >
+                        <option value="All States">All 28 States &amp; Delhi NCR</option>
+                        {ALL_INDIA_STATES.map((st) => (
+                          <option key={st} value={st}>{st}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* City Location (Narrowed by State) */}
+                  <div className="sm:col-span-4">
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
                       <Building2 className="w-4 h-4 text-slate-400" />
-                      <span>2. Metro Hospital Region</span>
+                      <span>3. City</span>
                     </label>
                     <div className="flex items-center space-x-2 bg-white/90 dark:bg-slate-800/90 rounded-2xl px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 shadow-inner">
                       <MapPin className="w-4 h-4 text-medical-red shrink-0" />
@@ -299,21 +323,18 @@ export default function HomePage() {
                         onChange={(e) => setSelectedCity(e.target.value)}
                         className="w-full bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
                       >
-                        <option value="All Cities">All Indian Cities & Regions</option>
-                        <option value="New Delhi">Delhi NCR (AIIMS, Saket, Connaught Place)</option>
-                        <option value="Mumbai">Mumbai (Bandra, Parel, Andheri, KEM)</option>
-                        <option value="Bengaluru">Bengaluru (Koramangala, Indiranagar, Whitefield)</option>
-                        <option value="Hyderabad">Hyderabad (Banjara Hills, Hitec City)</option>
-                        <option value="Chennai">Chennai (Greams Road, Adyar, Anna Nagar)</option>
-                        <option value="Kolkata">Kolkata (Park Street, Salt Lake)</option>
-                        <option value="Pune">Pune (Kothrud, Viman Nagar, Hinjewadi)</option>
-                        <option value="Ahmedabad">Ahmedabad (Navrangpura, Satellite)</option>
+                        <option value="All Cities">
+                          {selectedState === 'All States' ? 'All Cities Across India' : `All Cities in ${selectedState}`}
+                        </option>
+                        {availableCities.map((city) => (
+                          <option key={city} value={city}>{city}</option>
+                        ))}
                       </select>
                     </div>
                   </div>
 
                   {/* Search Button */}
-                  <div className="sm:col-span-5 sm:self-end">
+                  <div className="sm:col-span-4 sm:self-end">
                     <button
                       type="submit"
                       className="w-full h-12 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-[#530404]/25 transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-98 cursor-pointer"
