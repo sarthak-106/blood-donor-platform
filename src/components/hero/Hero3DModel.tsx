@@ -74,19 +74,10 @@ export function Hero3DModel() {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
         {/* Left: Copy & Quick CTAs */}
-        <div className="md:col-span-6 space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#FFE8E8] text-[11px] font-bold backdrop-blur-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Interactive 3D LifeLink Network • 28 States</span>
-          </div>
-
+        <div className="md:col-span-6 space-y-5">
           <h2 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
             Real-Time Blood Matching &amp; Live Donor Telemetry
           </h2>
-
-          <p className="text-xs sm:text-sm text-[#FFE8E8]/85 leading-relaxed">
-            Move your cursor over the 3D blood core — connect instantly with verified voluntary donors, 24×7 blood banks, and emergency SOS dispatch.
-          </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
