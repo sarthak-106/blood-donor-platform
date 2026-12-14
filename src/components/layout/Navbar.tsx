@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { UserButton } from '@clerk/nextjs';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useNotifications } from '@/context/NotificationContext';
@@ -250,41 +251,16 @@ export const Navbar: React.FC = () => {
                         ? '/donor/dashboard'
                         : '/recipient/dashboard'
                     }
-                    className="flex items-center space-x-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-medical-red bg-slate-50 dark:bg-slate-800 text-xs transition"
+                    className="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-[#530404]/25 dark:border-slate-700 hover:border-[#BB2B29] bg-[#FFE8E8] dark:bg-slate-800 text-xs transition"
                   >
-                    {currentUser.profile_image ? (
-                      <img
-                        src={currentUser.profile_image}
-                        alt={currentUser.name}
-                        className="w-5 h-5 rounded-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-5 h-5 rounded-full bg-red-100 text-medical-red font-bold text-[10px] flex items-center justify-center">
-                        {currentUser.name.charAt(0).toUpperCase()}
-                      </div>
-                    )}
                     <div className="text-left hidden md:block">
-                      <span className="font-semibold text-slate-800 dark:text-slate-200 block text-[11px] leading-tight">
+                      <span className="font-semibold text-[#530404] dark:text-slate-200 block text-[11px] leading-tight">
                         {currentUser.name}
                       </span>
-                      <span className="text-[9px] text-slate-500 capitalize">{currentUser.role}</span>
+                      <span className="text-[9px] text-[#BB2B29] dark:text-slate-400 capitalize font-bold">{currentUser.role}</span>
                     </div>
                   </Link>
-
-                  <button
-                    onClick={() => {
-                      logout();
-                      fetch('/api/auth/session', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ action: 'logout' }),
-                      });
-                    }}
-                    className="p-2 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition"
-                    title="Sign Out"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </button>
+                  <UserButton />
                 </div>
               )}
 

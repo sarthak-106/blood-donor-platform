@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useUser, useClerk } from '@clerk/nextjs';
 import { User, Donor, UserRole } from '@/lib/types';
 import { db } from '@/lib/db';
 
@@ -30,142 +31,150 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const AUTH_STORAGE_KEY = 'blood_donor_auth_user_id';
+const PENDING_ROLE_KEY = 'lifelink_pending_role';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const { user: clerkUser, isLoaded, isSignedIn } = useUser();
+  const clerk = useClerk();
+
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [currentDonor, setCurrentDonor] = useState<Donor | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Load session from server or storage
   useEffect(() => {
-    async function initAuth() {
-      try {
-        // 1. Try server session first
-        const res = await fetch('/api/auth/session');
-        const data = await res.json();
+    if (!isLoaded) {
+      setIsLoading(true);
+      return;
+    }
 
-        if (data.success && data.user) {
-          const userObj: User = {
-            id: data.user.id,
-            name: data.user.name,
-            email: data.user.email,
-            phone: data.user.phone,
-            role: data.user.role as UserRole,
-            profile_image: data.user.profile_image,
-            verification_status: data.user.verification_status,
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-          };
-          setCurrentUser(userObj);
-          const donor = db.getDonorByUserId(userObj.id);
-          setCurrentDonor(donor || null);
-          setIsLoading(false);
-          return;
-        }
+    if (isSignedIn && clerkUser) {
+      const storedRole =
+        typeof window !== 'undefined'
+          ? (localStorage.getItem(PENDING_ROLE_KEY) as UserRole | null)
+          : null;
 
-        // 2. Fallback to localStorage for client-created profile if present
-        if (typeof window !== 'undefined') {
-          const savedUserId = localStorage.getItem(AUTH_STORAGE_KEY);
-          if (savedUserId) {
-            const user = db.getUserById(savedUserId);
-            if (user) {
-              setCurrentUser(user);
-              const donor = db.getDonorByUserId(user.id);
-              setCurrentDonor(donor || null);
-              setIsLoading(false);
-              return;
-            }
-          }
-        }
-      } catch (e) {
-        console.error('Session sync error', e);
-      }
+      const metaRole =
+        (clerkUser.publicMetadata?.role as UserRole | undefined) ||
+        (clerkUser.unsafeMetadata?.role as UserRole | undefined);
 
-      // 3. Website is live: Guests start unauthenticated (null)
+      const resolvedRole: UserRole = metaRole || storedRole || 'recipient';
+
+      const email = clerkUser.primaryEmailAddress?.emailAddress || '';
+      const phone = clerkUser.primaryPhoneNumber?.phoneNumber || '';
+      const fullName =
+        clerkUser.fullName ||
+        [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(' ') ||
+        email.split('@')[0] ||
+        'LifeLink User';
+
+      const userObj: User = {
+        id: clerkUser.id,
+        name: fullName,
+        email,
+        phone,
+        role: resolvedRole,
+        profile_image: clerkUser.imageUrl,
+        verification_status: 'Verified',
+        created_at: clerkUser.createdAt
+          ? new Date(clerkUser.createdAt).toISOString()
+          : new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+
+      setCurrentUser(userObj);
+
+      const donor =
+        db.getDonorByUserId(clerkUser.id) ||
+        (email ? db.getDonors().find((d) => d.email?.toLowerCase() === email.toLowerCase()) : undefined);
+
+      setCurrentDonor(donor || null);
+      setIsLoading(false);
+    } else {
       setCurrentUser(null);
       setCurrentDonor(null);
       setIsLoading(false);
     }
+  }, [isLoaded, isSignedIn, clerkUser]);
 
-    initAuth();
-  }, []);
-
-  const refreshUserData = () => {
-    if (currentUser) {
-      const updatedUser = db.getUserById(currentUser.id);
-      if (updatedUser) {
-        setCurrentUser({ ...updatedUser });
-      }
-      const donor = db.getDonorByUserId(currentUser.id);
-      setCurrentDonor(donor ? { ...donor } : null);
-    }
-  };
-
-  const loginAsPersona = (personaId: string) => {
-    const user = db.getUserById(personaId);
-    if (user) {
-      setCurrentUser(user);
-      const donor = db.getDonorByUserId(user.id);
-      setCurrentDonor(donor || null);
-      if (typeof window !== 'undefined') {
-        localStorage.setItem(AUTH_STORAGE_KEY, user.id);
-      }
-    }
+  const loginAsPersona = () => {
+    // Handled by Clerk
   };
 
   const loginAsGuest = () => {
     setCurrentUser(null);
     setCurrentDonor(null);
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem(AUTH_STORAGE_KEY);
-    }
-    fetch('/api/auth/session', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'logout' }),
-    }).catch(() => {});
   };
 
   const login = (email: string, role?: UserRole): boolean => {
-    let user = db.getUserByEmail(email);
-    if (!user) {
-      user = db.createUser({
-        name: email.split('@')[0],
-        email,
-        role: role || 'recipient',
-      });
+    if (role && typeof window !== 'undefined') {
+      localStorage.setItem(PENDING_ROLE_KEY, role);
     }
-    setCurrentUser(user);
-    const donor = db.getDonorByUserId(user.id);
-    setCurrentDonor(donor || null);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(AUTH_STORAGE_KEY, user.id);
+    const found = db.getUserByEmail(email);
+    if (found) {
+      setCurrentUser(found);
+      const donor = db.getDonorByUserId(found.id);
+      setCurrentDonor(donor || null);
+      return true;
     }
-    return true;
+    return false;
   };
 
   const register = (userData: Partial<User>, donorData?: Partial<Donor>): User => {
-    const newUser = db.createUser(userData);
-    if (userData.role === 'donor') {
-      const newDonor = db.createDonor({
-        ...donorData,
+    const newUser: User = {
+      id: userData.id || `user-${Date.now()}`,
+      name: userData.name || 'LifeLink User',
+      email: userData.email || '',
+      phone: userData.phone || '',
+      role: (userData.role as UserRole) || 'recipient',
+      verification_status: 'Pending',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    if (newUser.role === 'donor' && donorData) {
+      setCurrentDonor({
+        id: `donor-${Date.now()}`,
         user_id: newUser.id,
         name: newUser.name,
         email: newUser.email,
-        phone: newUser.phone,
+        phone: newUser.phone || '',
+        blood_group: donorData.blood_group || 'O+',
+        city: donorData.city || 'New Delhi',
+        area: donorData.area || '',
+        pin_code: donorData.pin_code || '',
+        date_of_birth: donorData.date_of_birth || '',
+        gender: donorData.gender || 'Prefer not to say',
+        availability: 'Available',
+        verification_status: 'Pending',
+        total_donations: 0,
+        rating: 5,
+        review_count: 0,
+        avg_response_time: '15 mins',
+        response_rate_percent: 100,
+        visibility: 'Public',
+        emergency_ready: true,
+        latitude: donorData.latitude || 28.6139,
+        longitude: donorData.longitude || 77.209,
+        updated_at: new Date().toISOString(),
       });
-      setCurrentDonor(newDonor);
     }
     setCurrentUser(newUser);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(AUTH_STORAGE_KEY, newUser.id);
-    }
     return newUser;
   };
 
   const logout = () => {
-    loginAsGuest();
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem(PENDING_ROLE_KEY);
+    }
+    setCurrentUser(null);
+    setCurrentDonor(null);
+    clerk.signOut({ redirectUrl: '/' }).catch(() => {});
+  };
+
+  const refreshUserData = () => {
+    if (currentUser) {
+      const donor = db.getDonorByUserId(currentUser.id);
+      if (donor) setCurrentDonor(donor);
+    }
   };
 
   return (
@@ -173,7 +182,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         currentUser,
         currentDonor,
-        isAuthenticated: !!currentUser,
+        isAuthenticated: Boolean(isSignedIn && currentUser),
         isLoading,
         loginAsPersona,
         loginAsGuest,
@@ -190,19 +199,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
-    return {
-      currentUser: null,
-      currentDonor: null,
-      isAuthenticated: false,
-      isLoading: false,
-      loginAsPersona: () => {},
-      loginAsGuest: () => {},
-      login: () => true,
-      register: () => ({} as User),
-      logout: () => {},
-      refreshUserData: () => {},
-    };
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
 }

@@ -12,6 +12,7 @@
     "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.15.0",
     "@google/genai": "^2.24.0",
     "@prisma/client": "^6.19.3",
     "animejs": "^5.0.0",

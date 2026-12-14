@@ -1,3 +1,4 @@
+import { ClerkProvider } from '@clerk/nextjs';
 import type { Metadata } from 'next';
 import { Outfit } from 'next/font/google';
 import './globals.css';
@@ -55,19 +56,21 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={fontSans.variable}>
       <body className={`${fontSans.className} font-sans min-h-screen flex flex-col bg-surface-light-secondary dark:bg-surface-dark text-slate-900 dark:text-slate-100 antialiased selection:bg-red-500 selection:text-white transition-colors duration-200`}>
-        <ThemeProvider>
+        <ClerkProvider>
+          <ThemeProvider>
           <LanguageProvider>
-            <AuthProvider>
-              <NotificationProvider>
-                <ServiceWorkerRegister />
-                <Navbar />
-                <main className="flex-1 pb-20 lg:pb-0">{children}</main>
-                <Footer />
-                <MobileBottomNav />
-              </NotificationProvider>
-            </AuthProvider>
+          <AuthProvider>
+          <NotificationProvider>
+          <ServiceWorkerRegister />
+          <Navbar />
+          <main className="flex-1 pb-20 lg:pb-0">{children}</main>
+          <Footer />
+          <MobileBottomNav />
+          </NotificationProvider>
+          </AuthProvider>
           </LanguageProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </ClerkProvider>
       </body>
     </html>
   );
