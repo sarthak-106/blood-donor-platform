@@ -32,18 +32,27 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const PENDING_ROLE_KEY = 'lifelink_pending_role';
+const HAS_CLERK_KEY = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+function ClerkSync({
+  onSync,
+  onRegisterSignOut,
+}: {
+  onSync: (user: User | null, donor: Donor | null, loading: boolean) => void;
+  onRegisterSignOut: (fn: () => void) => void;
+}) {
   const { user: clerkUser, isLoaded, isSignedIn } = useUser();
   const clerk = useClerk();
 
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [currentDonor, setCurrentDonor] = useState<Donor | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    onRegisterSignOut(() => {
+      clerk.signOut({ redirectUrl: '/' }).catch(() => {});
+    });
+  }, [clerk, onRegisterSignOut]);
 
   useEffect(() => {
     if (!isLoaded) {
-      setIsLoading(true);
+      onSync(null, null, true);
       return;
     }
 
@@ -58,7 +67,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         (clerkUser.unsafeMetadata?.role as UserRole | undefined);
 
       const resolvedRole: UserRole = metaRole || storedRole || 'recipient';
-
       const email = clerkUser.primaryEmailAddress?.emailAddress || '';
       const phone = clerkUser.primaryPhoneNumber?.phoneNumber || '';
       const fullName =
@@ -81,24 +89,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         updated_at: new Date().toISOString(),
       };
 
-      setCurrentUser(userObj);
-
       const donor =
         db.getDonorByUserId(clerkUser.id) ||
         (email ? db.getDonors().find((d) => d.email?.toLowerCase() === email.toLowerCase()) : undefined);
 
-      setCurrentDonor(donor || null);
-      setIsLoading(false);
+      onSync(userObj, donor || null, false);
     } else {
-      setCurrentUser(null);
-      setCurrentDonor(null);
-      setIsLoading(false);
+      onSync(null, null, false);
     }
-  }, [isLoaded, isSignedIn, clerkUser]);
+  }, [isLoaded, isSignedIn, clerkUser, onSync]);
 
-  const loginAsPersona = () => {
-    // Handled by Clerk
-  };
+  return null;
+}
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [currentDonor, setCurrentDonor] = useState<Donor | null>(null);
+  const [isLoading, setIsLoading] = useState(HAS_CLERK_KEY);
+  const [signOutFn, setSignOutFn] = useState<(() => void) | null>(null);
+
+  const handleSync = React.useCallback((user: User | null, donor: Donor | null, loading: boolean) => {
+    setCurrentUser(user);
+    setCurrentDonor(donor);
+    setIsLoading(loading);
+  }, []);
+
+  const handleRegisterSignOut = React.useCallback((fn: () => void) => {
+    setSignOutFn(() => fn);
+  }, []);
+
+  const loginAsPersona = () => {};
 
   const loginAsGuest = () => {
     setCurrentUser(null);
@@ -167,7 +187,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     setCurrentUser(null);
     setCurrentDonor(null);
-    clerk.signOut({ redirectUrl: '/' }).catch(() => {});
+    signOutFn?.();
   };
 
   const refreshUserData = () => {
@@ -182,7 +202,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         currentUser,
         currentDonor,
-        isAuthenticated: Boolean(isSignedIn && currentUser),
+        isAuthenticated: Boolean(currentUser),
         isLoading,
         loginAsPersona,
         loginAsGuest,
@@ -192,6 +212,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         refreshUserData,
       }}
     >
+      {HAS_CLERK_KEY && (
+        <ClerkSync onSync={handleSync} onRegisterSignOut={handleRegisterSignOut} />
+      )}
       {children}
     </AuthContext.Provider>
   );

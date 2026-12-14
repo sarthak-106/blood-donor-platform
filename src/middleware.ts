@@ -1,12 +1,7 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse, NextFetchEvent } from 'next/server';
 
-export default clerkMiddleware(async (auth, request) => {
-  const { pathname } = request.nextUrl;
-
-  const response = NextResponse.next();
-
-  // Security headers
+function applySecurityHeaders(response: NextResponse) {
   response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -29,8 +24,13 @@ export default clerkMiddleware(async (auth, request) => {
       "frame-ancestors 'none'",
     ].join('; ')
   );
+  return response;
+}
 
-  // Exemption: Emergency SOS allows direct access because it has its own verification
+const handleClerk = clerkMiddleware(async (auth, request) => {
+  const { pathname } = request.nextUrl;
+  const response = applySecurityHeaders(NextResponse.next());
+
   if (pathname === '/recipient/emergency-sos') {
     return response;
   }
@@ -46,6 +46,18 @@ export default clerkMiddleware(async (auth, request) => {
 
   return response;
 });
+
+export default function middleware(request: NextRequest, event: NextFetchEvent) {
+  const hasClerkKeys = Boolean(
+    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
+  );
+
+  if (!hasClerkKeys) {
+    return applySecurityHeaders(NextResponse.next());
+  }
+
+  return handleClerk(request, event);
+}
 
 export const config = {
   matcher: [

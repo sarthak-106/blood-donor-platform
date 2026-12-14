@@ -5,10 +5,49 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { SignIn, SignUp, useUser } from '@clerk/nextjs';
 import { Droplet, Heart, ShieldCheck } from 'lucide-react';
 
-function AuthContent() {
+const HAS_CLERK_KEY = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
+function ClerkAuthWidget({
+  mode,
+  role,
+  redirectUrl,
+}: {
+  mode: 'login' | 'register';
+  role: 'donor' | 'recipient';
+  redirectUrl: string;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isSignedIn, isLoaded } = useUser();
+
+  useEffect(() => {
+    if (isLoaded && isSignedIn) {
+      const redirect = searchParams.get('redirect');
+      if (redirect && redirect.startsWith('/')) {
+        router.replace(redirect);
+      } else {
+        router.replace(role === 'donor' ? '/donor/dashboard' : '/recipient/dashboard');
+      }
+    }
+  }, [isLoaded, isSignedIn, role, router, searchParams]);
+
+  return mode === 'login' ? (
+    <SignIn
+      routing="hash"
+      fallbackRedirectUrl={redirectUrl}
+      signUpUrl="/auth?mode=register"
+    />
+  ) : (
+    <SignUp
+      routing="hash"
+      fallbackRedirectUrl={redirectUrl}
+      signInUrl="/auth?mode=login"
+    />
+  );
+}
+
+function AuthContent() {
+  const searchParams = useSearchParams();
 
   const initialMode = searchParams.get('mode') === 'register' ? 'register' : 'login';
   const initialRole = searchParams.get('role') === 'donor' ? 'donor' : 'recipient';
@@ -21,17 +60,6 @@ function AuthContent() {
       localStorage.setItem('lifelink_pending_role', role);
     }
   }, [role]);
-
-  useEffect(() => {
-    if (isLoaded && isSignedIn) {
-      const redirect = searchParams.get('redirect');
-      if (redirect && redirect.startsWith('/')) {
-        router.replace(redirect);
-      } else {
-        router.replace(role === 'donor' ? '/donor/dashboard' : '/recipient/dashboard');
-      }
-    }
-  }, [isLoaded, isSignedIn, role, router, searchParams]);
 
   const redirectUrl = role === 'donor' ? '/donor/dashboard' : '/recipient/dashboard';
 
@@ -114,18 +142,15 @@ function AuthContent() {
 
         {/* Clerk Auth Widget */}
         <div className="flex justify-center">
-          {mode === 'login' ? (
-            <SignIn
-              routing="hash"
-              fallbackRedirectUrl={redirectUrl}
-              signUpUrl="/auth?mode=register"
-            />
+          {HAS_CLERK_KEY ? (
+            <ClerkAuthWidget mode={mode} role={role} redirectUrl={redirectUrl} />
           ) : (
-            <SignUp
-              routing="hash"
-              fallbackRedirectUrl={redirectUrl}
-              signInUrl="/auth?mode=login"
-            />
+            <div className="w-full rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/25 dark:border-slate-800 p-6 text-center space-y-2 text-xs text-[#530404] dark:text-slate-300">
+              <p className="font-bold text-sm">Authentication Setup Pending</p>
+              <p>
+                Add <code>NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</code> and <code>CLERK_SECRET_KEY</code> in Vercel Environment Variables and redeploy to activate Clerk Sign-In.
+              </p>
+            </div>
           )}
         </div>
 

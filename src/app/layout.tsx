@@ -53,24 +53,28 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const hasClerkKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
+  const appTree = (
+    <ThemeProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <NotificationProvider>
+            <ServiceWorkerRegister />
+            <Navbar />
+            <main className="flex-1 pb-20 lg:pb-0">{children}</main>
+            <Footer />
+            <MobileBottomNav />
+          </NotificationProvider>
+        </AuthProvider>
+      </LanguageProvider>
+    </ThemeProvider>
+  );
+
   return (
     <html lang="en" suppressHydrationWarning className={fontSans.variable}>
       <body className={`${fontSans.className} font-sans min-h-screen flex flex-col bg-surface-light-secondary dark:bg-surface-dark text-slate-900 dark:text-slate-100 antialiased selection:bg-red-500 selection:text-white transition-colors duration-200`}>
-        <ClerkProvider>
-          <ThemeProvider>
-          <LanguageProvider>
-          <AuthProvider>
-          <NotificationProvider>
-          <ServiceWorkerRegister />
-          <Navbar />
-          <main className="flex-1 pb-20 lg:pb-0">{children}</main>
-          <Footer />
-          <MobileBottomNav />
-          </NotificationProvider>
-          </AuthProvider>
-          </LanguageProvider>
-          </ThemeProvider>
-        </ClerkProvider>
+        {hasClerkKey ? <ClerkProvider>{appTree}</ClerkProvider> : appTree}
       </body>
     </html>
   );
