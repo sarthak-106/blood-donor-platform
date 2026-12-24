@@ -11,6 +11,7 @@ import { Footer } from '@/components/layout/Footer';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { ServiceWorkerRegister } from '@/components/layout/ServiceWorkerRegister';
 import { ScrollProgressBar } from '@/components/layout/ScrollProgressBar';
+import { ButtonAnimator } from '@/components/layout/ButtonAnimator';
 
 const fontSans = Outfit({
   subsets: ['latin'],
@@ -63,6 +64,7 @@ export default function RootLayout({
           <NotificationProvider>
             <ServiceWorkerRegister />
             <ScrollProgressBar />
+            <ButtonAnimator />
             <Navbar />
             <main className="flex-1 pb-20 lg:pb-0">{children}</main>
             <Footer />
