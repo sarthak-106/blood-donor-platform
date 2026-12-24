@@ -10,6 +10,7 @@ import { BloodGroupBadge } from '@/components/blood/BloodGroupBadge';
 import { DonorCard } from '@/components/donors/DonorCard';
 import { Hero3DModel } from '@/components/hero/Hero3DModel';
 import { SplitText } from '@/components/ui/SplitText';
+import { AnimatedReveal } from '@/components/ui/AnimatedReveal';
 import { db } from '@/lib/db';
 import { useLanguage } from '@/context/LanguageContext';
 import {
@@ -163,7 +164,7 @@ export default function HomePage() {
                   View all
                 </Link>
               </div>
-              <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+              <AnimatedReveal staggerSelector=".service-pill" className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
                 {[
                   { label: 'Find Donor', href: '/find-donor', icon: Search },
                   { label: 'Donate', href: '/auth?mode=register&role=donor', icon: Droplet },
@@ -176,7 +177,7 @@ export default function HomePage() {
                     <Link
                       key={srv.label}
                       href={srv.href}
-                      className="shrink-0 inline-flex items-center space-x-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/25 dark:border-slate-800 hover:border-[#BB2B29] transition shadow-sm group"
+                      className="service-pill opacity-0 shrink-0 inline-flex items-center space-x-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/25 dark:border-slate-800 hover:border-[#BB2B29] active:scale-95 transition shadow-sm group"
                     >
                       <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ECA0A0] to-[#BB2B29] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                         <Icon className="w-4 h-4" />
@@ -187,7 +188,7 @@ export default function HomePage() {
                     </Link>
                   );
                 })}
-              </div>
+              </AnimatedReveal>
             </div>
           </div>
 
@@ -347,8 +348,8 @@ export default function HomePage() {
           </div>
 
           {/* Modernized Floating Impact & Trust Metrics */}
-          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <div className="glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
+          <AnimatedReveal staggerSelector=".metric-card" className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+            <div className="metric-card opacity-0 glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
               <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/80 text-medical-red flex items-center justify-center mx-auto mb-2">
                 <Users className="w-5 h-5" />
               </div>
@@ -358,7 +359,7 @@ export default function HomePage() {
               <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Verified Active Donors</span>
             </div>
 
-            <div className="glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
+            <div className="metric-card opacity-0 glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
               <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-2">
                 <ShieldCheck className="w-5 h-5" />
               </div>
@@ -368,7 +369,7 @@ export default function HomePage() {
               <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Coordination Success</span>
             </div>
 
-            <div className="glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
+            <div className="metric-card opacity-0 glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
               <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/80 text-rose-600 flex items-center justify-center mx-auto mb-2">
                 <Zap className="w-5 h-5 fill-current animate-pulse" />
               </div>
@@ -378,7 +379,7 @@ export default function HomePage() {
               <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Avg Emergency Response</span>
             </div>
 
-            <div className="glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
+            <div className="metric-card opacity-0 glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
               <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-500 flex items-center justify-center mx-auto mb-2">
                 <Heart className="w-5 h-5 fill-current" />
               </div>
@@ -387,7 +388,7 @@ export default function HomePage() {
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Lives Saved Together</span>
             </div>
-          </div>
+          </AnimatedReveal>
         </div>
       </section>
 
@@ -705,9 +706,9 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <AnimatedReveal staggerSelector=".how-card" className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Step 1 */}
-          <div className="glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
+          <div className="how-card opacity-0 glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
             <div className="w-13 h-13 p-0.5 rounded-2xl bg-gradient-to-tr from-red-600 to-rose-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-red-600/30 group-hover:scale-110 transition-transform">
               <span className="w-full h-full rounded-[14px] bg-white dark:bg-slate-900 text-red-600 dark:text-red-400 flex items-center justify-center">
                 01
@@ -722,7 +723,7 @@ export default function HomePage() {
           </div>
 
           {/* Step 2 */}
-          <div className="glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
+          <div className="how-card opacity-0 glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
             <div className="w-13 h-13 p-0.5 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-rose-600/30 group-hover:scale-110 transition-transform">
               <span className="w-full h-full rounded-[14px] bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 flex items-center justify-center">
                 02
@@ -737,7 +738,7 @@ export default function HomePage() {
           </div>
 
           {/* Step 3 */}
-          <div className="glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
+          <div className="how-card opacity-0 glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
             <div className="w-13 h-13 p-0.5 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-emerald-600/30 group-hover:scale-110 transition-transform">
               <span className="w-full h-full rounded-[14px] bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                 03
@@ -750,7 +751,7 @@ export default function HomePage() {
               {t('step3Desc')}
             </p>
           </div>
-        </div>
+        </AnimatedReveal>
       </section>
 
       {/* 7. CALL TO ACTION FOR DONORS */}
