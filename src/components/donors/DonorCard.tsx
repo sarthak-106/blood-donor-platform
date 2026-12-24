@@ -84,7 +84,7 @@ export const DonorCard: React.FC<DonorCardProps> = ({ donor, onFavoriteChange })
                   </Link>
                   {donor.emergency_ready && (
                     <span
-                      className="px-2 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-[10px] font-black inline-flex items-center shadow-xs"
+                      className="px-2 py-0.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-[10px] font-black inline-flex items-center shadow-sm"
                       title="Available for immediate emergency calls"
                     >
                       <Zap className="w-2.5 h-2.5 mr-0.5 fill-current animate-bounce" />

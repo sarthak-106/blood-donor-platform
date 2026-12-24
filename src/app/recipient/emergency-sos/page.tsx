@@ -770,7 +770,7 @@ export default function EmergencySOSPage() {
               <button
                 type="submit"
                 disabled={isBroadcasting}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 disabled:opacity-60 text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-red-600/40 transition transform active:scale-98 flex items-center justify-center space-x-2"
+                className="w-full py-4 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 disabled:opacity-60 text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-red-600/40 transition transform active:scale-[0.98] flex items-center justify-center space-x-2"
               >
                 {isBroadcasting ? (
                   <>

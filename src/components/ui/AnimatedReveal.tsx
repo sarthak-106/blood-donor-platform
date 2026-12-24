@@ -53,7 +53,7 @@ export function AnimatedReveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.02, rootMargin: '80px 0px' }
     );
 
     observer.observe(el);

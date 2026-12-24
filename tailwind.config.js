@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const colors = require('tailwindcss/colors');
+
 module.exports = {
   darkMode: 'class',
   content: [
@@ -30,6 +32,7 @@ module.exports = {
           'dark-card': '#121216',
         },
         slate: {
+          ...colors.slate,
           800: '#141418',
           900: '#09090c',
           950: '#040406',

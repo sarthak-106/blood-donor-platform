@@ -463,7 +463,7 @@ export function DonorLiveTrackingMap({
       {/* Donor Action Footer Bar */}
       <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center space-x-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-red-100 dark:bg-red-950/80 text-medical-red flex items-center justify-center font-bold text-base shadow-xs shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-red-100 dark:bg-red-950/80 text-medical-red flex items-center justify-center font-bold text-base shadow-sm shrink-0">
             {donorName.charAt(0)}
           </div>
           <div className="min-w-0">

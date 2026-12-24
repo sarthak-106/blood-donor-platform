@@ -73,7 +73,7 @@ export default function DonationCampsPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#530404]/95 via-[#BB2B29]/75 to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-red-600/30 border border-red-500/40 text-red-200 text-xs font-black backdrop-blur-md shadow-xs">
+          <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-red-600/30 border border-red-500/40 text-red-200 text-xs font-black backdrop-blur-md shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>Community Blood Drives Across India</span>
           </div>

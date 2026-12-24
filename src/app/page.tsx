@@ -240,7 +240,7 @@ export default function HomePage() {
                             isSelected
                               ? 'bg-gradient-to-br from-red-600 via-rose-600 to-red-700 text-white border-red-500 shadow-lg shadow-red-600/30 scale-105 ring-2 ring-red-400/50'
                               : isCompatible
-                              ? 'bg-emerald-500/10 dark:bg-emerald-950/40 border-emerald-500/50 text-emerald-700 dark:text-emerald-300 hover:scale-102 hover:border-emerald-500'
+                              ? 'bg-emerald-500/10 dark:bg-emerald-950/40 border-emerald-500/50 text-emerald-700 dark:text-emerald-300 hover:scale-[1.02] hover:border-emerald-500'
                               : 'bg-white/90 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-200 hover:border-red-400 hover:bg-red-50/50 dark:hover:bg-red-950/20'
                           }`}
                         >
@@ -260,7 +260,7 @@ export default function HomePage() {
                 </div>
 
                 {/* 2. State, City & Quick Search Action Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center pt-2">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-end pt-2">
                   
                   {/* State Filter (28 States + Delhi NCR) */}
                   <div className="sm:col-span-4">
@@ -312,7 +312,7 @@ export default function HomePage() {
                   <div className="sm:col-span-4 sm:self-end">
                     <button
                       type="submit"
-                      className="w-full h-12 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-[#530404]/25 transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-98 cursor-pointer"
+                      className="w-full h-12 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-[#530404]/25 transition-all duration-300 flex items-center justify-center space-x-2 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                     >
                       <Search className="w-4 h-4" />
                       <span>{t('searchDonors')}</span>
@@ -396,7 +396,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Next Donation / Blood Donation Drive Card */}
-          <div className="lg:col-span-5 space-y-3">
+          <div className="lg:col-span-5 flex flex-col space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-black text-[#530404] dark:text-white">Next Donation</h2>
               <Link href="/camps" className="text-xs font-semibold text-[#530404]/70 dark:text-slate-400 hover:text-[#BB2B29]">
@@ -405,7 +405,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/camps"
-              className="relative overflow-hidden flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#530404] via-[#BB2B29] to-[#530404] text-white p-6 shadow-lg hover:shadow-xl transition group h-[calc(100%-2rem)]"
+              className="relative overflow-hidden flex-1 flex items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#530404] via-[#BB2B29] to-[#530404] text-white p-6 shadow-lg hover:shadow-xl transition group"
             >
               <img
                 src="/hero-banner.jpg"
@@ -709,7 +709,7 @@ export default function HomePage() {
         <AnimatedReveal staggerSelector=".how-card" className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Step 1 */}
           <div className="how-card opacity-0 glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
-            <div className="w-13 h-13 p-0.5 rounded-2xl bg-gradient-to-tr from-red-600 to-rose-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-red-600/30 group-hover:scale-110 transition-transform">
+            <div className="w-14 h-14 p-0.5 rounded-2xl bg-gradient-to-tr from-red-600 to-rose-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-red-600/30 group-hover:scale-110 transition-transform">
               <span className="w-full h-full rounded-[14px] bg-white dark:bg-slate-900 text-red-600 dark:text-red-400 flex items-center justify-center">
                 01
               </span>
@@ -724,7 +724,7 @@ export default function HomePage() {
 
           {/* Step 2 */}
           <div className="how-card opacity-0 glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
-            <div className="w-13 h-13 p-0.5 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-rose-600/30 group-hover:scale-110 transition-transform">
+            <div className="w-14 h-14 p-0.5 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-rose-600/30 group-hover:scale-110 transition-transform">
               <span className="w-full h-full rounded-[14px] bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 flex items-center justify-center">
                 02
               </span>
@@ -739,7 +739,7 @@ export default function HomePage() {
 
           {/* Step 3 */}
           <div className="how-card opacity-0 glass-panel rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-2xl hover:border-red-500/40 hover:-translate-y-1.5 transition-all duration-300 relative group">
-            <div className="w-13 h-13 p-0.5 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-emerald-600/30 group-hover:scale-110 transition-transform">
+            <div className="w-14 h-14 p-0.5 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white flex items-center justify-center font-black text-lg mb-5 shadow-md shadow-emerald-600/30 group-hover:scale-110 transition-transform">
               <span className="w-full h-full rounded-[14px] bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                 03
               </span>

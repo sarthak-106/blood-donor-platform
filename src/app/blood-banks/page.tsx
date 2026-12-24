@@ -112,7 +112,7 @@ export default function BloodBanksPage() {
             className="hidden sm:block w-20 h-20 rounded-2xl object-cover border border-[#530404]/25 shrink-0 shadow-md"
           />
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-medical-red text-xs font-bold shadow-xs">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-red-500/10 border border-red-500/30 text-medical-red text-xs font-bold shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
