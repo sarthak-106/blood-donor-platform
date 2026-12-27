@@ -23,6 +23,7 @@ import {
 import { ALL_BLOOD_GROUPS } from '@/lib/compatibility';
 import { ALL_INDIA_STATES, getCitiesForState } from '@/lib/indiaLocations';
 import { BloodGroup, UrgencyLevel } from '@/lib/types';
+import { db } from '@/lib/db';
 
 const HAS_CLERK_KEY = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 const PENDING_PROFILE_KEY = 'lifelink_pending_profile';
@@ -102,6 +103,7 @@ function ClerkAuthWidget({
 }
 
 function AuthContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
 
   const initialMode = searchParams.get('mode') === 'register' ? 'register' : 'login';
@@ -267,6 +269,39 @@ function AuthContent() {
       localStorage.setItem(PENDING_ROLE_KEY, role);
       localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify(payload));
     }
+
+    if (role === 'recipient') {
+      const created = db.createBloodRequest({
+        requester_id: `guest-recipient-${Date.now()}`,
+        requester_name: patientName.trim(),
+        requester_phone: phone.trim(),
+        requester_role: 'recipient',
+        patient_name: patientName.trim(),
+        blood_group: bloodGroup,
+        quantity_units: quantityUnits,
+        required_by: requiredDate
+          ? new Date(requiredDate).toISOString()
+          : new Date(Date.now() + 86400000).toISOString(),
+        hospital: hospital.trim(),
+        city: city.trim(),
+        area: area.trim() || state,
+        pin_code: pinCode.trim(),
+        urgency,
+        contact_number: phone.trim(),
+        notes: [
+          notes.trim(),
+          isRareSelected && rareBloodType.trim() ? `Rare Blood Type: ${rareBloodType.trim()}` : '',
+        ]
+          .filter(Boolean)
+          .join(' | '),
+        prescription_file_name: requestFormFileName || undefined,
+        prescription_file_url: requestFormFileUrl || undefined,
+        is_emergency_sos: urgency === 'Critical',
+      });
+      router.push(`/recipient/requests/${created.id}`);
+      return;
+    }
+
     setStep('clerk');
   };
 
@@ -379,12 +414,14 @@ function AuthContent() {
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {role === 'donor'
                     ? 'Step 1 of 2 — Fill your donor profile before verifying your email with Clerk.'
-                    : 'Step 1 of 2 — Fill patient & hospital details before verifying your email with Clerk.'}
+                    : 'Fill patient & hospital details and attach the blood request form to submit immediately.'}
                 </p>
               </div>
-              <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-[#FFE8E8] text-[#BB2B29] dark:bg-red-950/60 dark:text-red-300 shrink-0">
-                Step 1 / 2
-              </span>
+              {role === 'donor' && (
+                <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-[#FFE8E8] text-[#BB2B29] dark:bg-red-950/60 dark:text-red-300 shrink-0">
+                  Step 1 / 2
+                </span>
+              )}
             </div>
 
             {/* Common Name (Patient Name for Recipient) & Phone */}
@@ -837,7 +874,11 @@ function AuthContent() {
               type="submit"
               className="w-full py-3.5 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-xs sm:text-sm shadow-lg shadow-[#530404]/25 flex items-center justify-center gap-2 transition"
             >
-              <span>Continue to Email Verification (Clerk)</span>
+              <span>
+                {role === 'donor'
+                  ? 'Continue to Email Verification (Clerk)'
+                  : 'Submit Blood Request'}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>

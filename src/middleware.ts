@@ -31,14 +31,13 @@ const handleClerk = clerkMiddleware(async (auth, request) => {
   const { pathname } = request.nextUrl;
   const response = applySecurityHeaders(NextResponse.next());
 
-  if (pathname === '/recipient/emergency-sos') {
+  // Exemption: Patient / Recipient blood request pages allow direct access
+  if (pathname.startsWith('/recipient')) {
     return response;
   }
 
   const isProtectedRoute =
-    pathname.startsWith('/admin') ||
-    pathname.startsWith('/donor') ||
-    pathname.startsWith('/recipient');
+    pathname.startsWith('/admin') || pathname.startsWith('/donor');
 
   if (isProtectedRoute) {
     await auth.protect();
