@@ -116,6 +116,7 @@ function AuthContent() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [bloodGroup, setBloodGroup] = useState<BloodGroup>('O+');
+  const [isRareSelected, setIsRareSelected] = useState(false);
   const [state, setState] = useState('');
   const [city, setCity] = useState('');
   const [pinCode, setPinCode] = useState('');
@@ -191,7 +192,10 @@ function AuthContent() {
         if (saved.gender) setGender(saved.gender);
         if (saved.availability) setAvailability(saved.availability);
         if (saved.preferred_hospital) setPreferredHospital(saved.preferred_hospital);
-        if (saved.rare_blood_type) setRareBloodType(saved.rare_blood_type);
+        if (saved.rare_blood_type) {
+          setRareBloodType(saved.rare_blood_type);
+          setIsRareSelected(true);
+        }
         if (saved.patient_name) setPatientName(saved.patient_name);
         if (saved.quantity_units) setQuantityUnits(saved.quantity_units);
         if (saved.required_date) setRequiredDate(saved.required_date);
@@ -212,6 +216,9 @@ function AuthContent() {
     }
     if (!state) nextErrors.state = 'Please select your state';
     if (!city.trim()) nextErrors.city = 'Please select or enter your city';
+    if (isRareSelected && !rareBloodType.trim()) {
+      nextErrors.rare_blood_type = 'Please specify the rare blood type';
+    }
 
     if (role === 'recipient') {
       if (!patientName.trim()) nextErrors.patient_name = 'Patient name is required';
@@ -231,13 +238,13 @@ function AuthContent() {
       city: city.trim(),
       pin_code: pinCode.trim(),
       area: area.trim(),
+      rare_blood_type: isRareSelected ? rareBloodType.trim() : undefined,
       ...(role === 'donor'
         ? {
             date_of_birth: dob,
             gender,
             availability,
             preferred_hospital: preferredHospital.trim(),
-            rare_blood_type: rareBloodType.trim(),
           }
         : {
             patient_name: patientName.trim(),
@@ -417,19 +424,22 @@ function AuthContent() {
               </div>
             </div>
 
-            {/* Blood Group Selector */}
-            <div className="space-y-2">
+            {/* Blood Group Selector (including Rare Blood Group for both Donor & Recipient) */}
+            <div className="space-y-2.5">
               <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
                 {role === 'donor' ? 'Your Blood Group *' : 'Required Blood Group *'}
               </label>
-              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
                 {ALL_BLOOD_GROUPS.map((bg) => (
                   <button
                     key={bg}
                     type="button"
-                    onClick={() => setBloodGroup(bg)}
+                    onClick={() => {
+                      setBloodGroup(bg);
+                      setIsRareSelected(false);
+                    }}
                     className={`py-2 rounded-xl text-xs font-black border transition ${
-                      bloodGroup === bg
+                      !isRareSelected && bloodGroup === bg
                         ? 'bg-[#BB2B29] text-white border-[#BB2B29] shadow-md scale-105'
                         : 'bg-[#FFF4F4] dark:bg-slate-800 text-[#530404] dark:text-slate-200 border-[#530404]/20 dark:border-slate-700 hover:border-[#BB2B29]'
                     }`}
@@ -437,7 +447,34 @@ function AuthContent() {
                     {bg}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => setIsRareSelected(true)}
+                  className={`py-2 px-2 rounded-xl text-xs font-black border transition col-span-1 sm:col-span-2 ${
+                    isRareSelected
+                      ? 'bg-[#BB2B29] text-white border-[#BB2B29] shadow-md scale-105'
+                      : 'bg-[#FFF4F4] dark:bg-slate-800 text-[#BB2B29] dark:text-red-300 border-dashed border-[#BB2B29]/50 hover:border-[#BB2B29]'
+                  }`}
+                >
+                  Rare / Other
+                </button>
               </div>
+              {isRareSelected && (
+                <div className="pt-1 space-y-1">
+                  <input
+                    type="text"
+                    value={rareBloodType}
+                    onChange={(e) => setRareBloodType(e.target.value)}
+                    placeholder="Specify rare blood group (e.g. Bombay hh, Rh-null, Lutheran b-negative)"
+                    className={inputCls(!!errors.rare_blood_type)}
+                  />
+                  {errors.rare_blood_type && (
+                    <p className="text-[11px] text-red-500 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" /> {errors.rare_blood_type}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Donor-Specific Fields */}
@@ -498,33 +535,18 @@ function AuthContent() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
-                      Preferred Hospital (Optional)
-                    </label>
-                    <div className="relative">
-                      <Hospital className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-                      <input
-                        type="text"
-                        value={preferredHospital}
-                        onChange={(e) => setPreferredHospital(e.target.value)}
-                        placeholder="e.g. AIIMS New Delhi"
-                        className={`${inputCls()} pl-9`}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
-                      Rare Blood Type (Optional)
-                    </label>
+                <div className="space-y-1">
+                  <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
+                    Preferred Hospital (Optional)
+                  </label>
+                  <div className="relative">
+                    <Hospital className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     <input
                       type="text"
-                      value={rareBloodType}
-                      onChange={(e) => setRareBloodType(e.target.value)}
-                      placeholder="e.g. Bombay (hh), Rh-null"
-                      className={inputCls()}
+                      value={preferredHospital}
+                      onChange={(e) => setPreferredHospital(e.target.value)}
+                      placeholder="e.g. AIIMS New Delhi"
+                      className={`${inputCls()} pl-9`}
                     />
                   </div>
                 </div>
@@ -830,7 +852,7 @@ function AuthContent() {
                 <div className="flex items-center gap-2 text-[#530404] dark:text-emerald-300 min-w-0">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="truncate font-semibold">
-                    {fullName} ({bloodGroup}) • {city}, {state}
+                    {fullName} ({isRareSelected && rareBloodType ? rareBloodType : bloodGroup}) • {city}, {state}
                   </span>
                 </div>
                 <button
