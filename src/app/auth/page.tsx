@@ -210,7 +210,9 @@ function AuthContent() {
     e.preventDefault();
     const nextErrors: Record<string, string> = {};
 
-    if (!fullName.trim()) nextErrors.full_name = 'Full name is required';
+    if (role === 'donor' && !fullName.trim()) {
+      nextErrors.full_name = 'Full name is required';
+    }
     if (!phone.trim() || phone.replace(/\D/g, '').length < 10) {
       nextErrors.phone = 'Enter a valid 10-digit phone number';
     }
@@ -224,6 +226,9 @@ function AuthContent() {
       if (!patientName.trim()) nextErrors.patient_name = 'Patient name is required';
       if (!hospital.trim()) nextErrors.hospital = 'Hospital name is required';
       if (!requiredDate) nextErrors.required_date = 'Required date & time is needed';
+      if (!requestFormFileName) {
+        nextErrors.request_form = 'Please upload the Blood Request Form (compulsory)';
+      }
     }
 
     setErrors(nextErrors);
@@ -231,7 +236,7 @@ function AuthContent() {
 
     const payload: PendingProfile = {
       role,
-      full_name: fullName.trim(),
+      full_name: role === 'recipient' ? patientName.trim() : fullName.trim(),
       phone: phone.trim(),
       blood_group: bloodGroup,
       state,
@@ -266,10 +271,11 @@ function AuthContent() {
   };
 
   const redirectUrl = role === 'donor' ? '/donor/dashboard' : '/recipient/dashboard';
+  const showInfoForm = (role === 'recipient' || mode === 'register') && step === 'info';
 
   return (
     <div className="min-h-screen py-10 px-4 flex flex-col items-center justify-center">
-      <div className={`w-full ${mode === 'register' && step === 'info' ? 'max-w-2xl' : 'max-w-md'} space-y-6 transition-all`}>
+      <div className={`w-full ${showInfoForm ? 'max-w-2xl' : 'max-w-md'} space-y-6 transition-all`}>
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <img
@@ -291,6 +297,7 @@ function AuthContent() {
             type="button"
             onClick={() => {
               setMode('login');
+              if (role === 'recipient') setStep('info');
               setErrors({});
             }}
             className={`flex-1 py-2.5 rounded-full text-xs font-extrabold transition ${
@@ -343,6 +350,7 @@ function AuthContent() {
               type="button"
               onClick={() => {
                 setRole('recipient');
+                setStep('info');
                 setErrors({});
               }}
               className={`py-2.5 px-3 rounded-full text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${
@@ -357,8 +365,8 @@ function AuthContent() {
           </div>
         </div>
 
-        {/* ── REGISTRATION STEP 1: FULL DONOR / RECIPIENT INFO BOX ── */}
-        {mode === 'register' && step === 'info' && (
+        {/* ── STEP 1: FULL DONOR / RECIPIENT INFO BOX ── */}
+        {showInfoForm && (
           <form
             onSubmit={handleInfoSubmit}
             className="bg-white dark:bg-slate-900 rounded-3xl border border-[#530404]/20 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-5"
@@ -379,23 +387,32 @@ function AuthContent() {
               </span>
             </div>
 
-            {/* Common Name & Phone */}
+            {/* Common Name (Patient Name for Recipient) & Phone */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
-                  Full Name *
+                  {role === 'recipient' ? 'Patient Name *' : 'Full Name *'}
                 </label>
                 <div className="relative">
                   <UserIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                   <input
                     type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Rahul Sharma"
-                    className={`${inputCls(!!errors.full_name)} pl-9`}
+                    value={role === 'recipient' ? patientName : fullName}
+                    onChange={(e) =>
+                      role === 'recipient' ? setPatientName(e.target.value) : setFullName(e.target.value)
+                    }
+                    placeholder={role === 'recipient' ? 'e.g. Amit Verma' : 'e.g. Rahul Sharma'}
+                    className={`${inputCls(
+                      role === 'recipient' ? !!errors.patient_name : !!errors.full_name
+                    )} pl-9`}
                   />
                 </div>
-                {errors.full_name && (
+                {role === 'recipient' && errors.patient_name && (
+                  <p className="text-[11px] text-red-500 flex items-center gap-1">
+                    <AlertCircle className="w-3 h-3" /> {errors.patient_name}
+                  </p>
+                )}
+                {role === 'donor' && errors.full_name && (
                   <p className="text-[11px] text-red-500 flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" /> {errors.full_name}
                   </p>
@@ -559,24 +576,6 @@ function AuthContent() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
-                      Patient Name *
-                    </label>
-                    <input
-                      type="text"
-                      value={patientName}
-                      onChange={(e) => setPatientName(e.target.value)}
-                      placeholder="e.g. Amit Verma"
-                      className={inputCls(!!errors.patient_name)}
-                    />
-                    {errors.patient_name && (
-                      <p className="text-[11px] text-red-500 flex items-center gap-1">
-                        <AlertCircle className="w-3 h-3" /> {errors.patient_name}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
                       Quantity (Units) *
                     </label>
                     <input
@@ -588,9 +587,7 @@ function AuthContent() {
                       className={inputCls()}
                     />
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
                       Required Date &amp; Time *
@@ -674,10 +671,10 @@ function AuthContent() {
                   />
                 </div>
 
-                {/* Drag & Drop / Upload Blood Request Form */}
+                {/* Drag & Drop / Upload Blood Request Form (Compulsory) */}
                 <div className="space-y-2">
                   <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
-                    Upload Blood Request Form (Optional)
+                    Upload Blood Request Form *
                   </label>
                   <div
                     onDragOver={(e) => {
@@ -691,7 +688,9 @@ function AuthContent() {
                       handleRequestFormFile(e.dataTransfer.files?.[0] || null);
                     }}
                     className={`relative rounded-2xl border-2 border-dashed p-5 text-center transition ${
-                      isDraggingForm
+                      errors.request_form
+                        ? 'border-red-500 bg-red-50/70 dark:bg-red-950/30'
+                        : isDraggingForm
                         ? 'border-[#BB2B29] bg-[#FFE8E8]/80 dark:bg-red-950/30'
                         : 'border-[#530404]/25 dark:border-slate-700 bg-[#FFF4F4]/60 dark:bg-slate-800/50 hover:border-[#BB2B29]'
                     }`}
@@ -845,14 +844,14 @@ function AuthContent() {
         )}
 
         {/* ── REGISTRATION STEP 2 OR SIGN IN: CLERK AUTH ── */}
-        {(mode === 'login' || step === 'clerk') && (
+        {!showInfoForm && (
           <div className="space-y-4">
-            {mode === 'register' && step === 'clerk' && (
+            {step === 'clerk' && (
               <div className="rounded-2xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/20 dark:border-slate-800 px-4 py-3 flex items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-2 text-[#530404] dark:text-emerald-300 min-w-0">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="truncate font-semibold">
-                    {fullName} ({isRareSelected && rareBloodType ? rareBloodType : bloodGroup}) • {city}, {state}
+                    {role === 'recipient' ? patientName : fullName} ({isRareSelected && rareBloodType ? rareBloodType : bloodGroup}) • {city}, {state}
                   </span>
                 </div>
                 <button
