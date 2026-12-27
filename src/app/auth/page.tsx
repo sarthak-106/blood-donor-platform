@@ -302,7 +302,7 @@ function AuthContent() {
       return;
     }
 
-    setStep('clerk');
+    router.push('/sign-up');
   };
 
   const redirectUrl = role === 'donor' ? '/donor/dashboard' : '/recipient/dashboard';
@@ -884,40 +884,23 @@ function AuthContent() {
           </form>
         )}
 
-        {/* ── REGISTRATION STEP 2 OR SIGN IN: CLERK AUTH ── */}
+        {/* ── DONOR SIGN IN: DIRECT PATH TO /sign-in ── */}
         {!showInfoForm && (
-          <div className="space-y-4">
-            {step === 'clerk' && (
-              <div className="rounded-2xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/20 dark:border-slate-800 px-4 py-3 flex items-center justify-between gap-3 text-xs">
-                <div className="flex items-center gap-2 text-[#530404] dark:text-emerald-300 min-w-0">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="truncate font-semibold">
-                    {role === 'recipient' ? patientName : fullName} ({isRareSelected && rareBloodType ? rareBloodType : bloodGroup}) • {city}, {state}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setStep('info')}
-                  className="shrink-0 inline-flex items-center gap-1 text-[#BB2B29] font-bold hover:underline"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Edit Info</span>
-                </button>
-              </div>
-            )}
-
-            <div className="flex justify-center">
-              {HAS_CLERK_KEY ? (
-                <ClerkAuthWidget mode={mode} role={role} redirectUrl={redirectUrl} />
-              ) : (
-                <div className="w-full rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/25 dark:border-slate-800 p-6 text-center space-y-2 text-xs text-[#530404] dark:text-slate-300">
-                  <p className="font-bold text-sm">Authentication Setup Pending</p>
-                  <p>
-                    Add <code>NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</code> and <code>CLERK_SECRET_KEY</code> in Vercel Environment Variables and redeploy to activate Clerk Sign-In.
-                  </p>
-                </div>
-              )}
-            </div>
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-[#530404]/20 dark:border-slate-800 shadow-xl p-6 sm:p-8 text-center space-y-4">
+            <h2 className="text-lg font-black text-[#530404] dark:text-white">
+              Sign In as Blood Donor
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Continue securely with Email OTP or Google Sign-In powered by Clerk.
+            </p>
+            <button
+              type="button"
+              onClick={() => router.push('/sign-in')}
+              className="w-full py-3.5 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-xs sm:text-sm shadow-lg shadow-[#530404]/25 flex items-center justify-center gap-2 transition"
+            >
+              <span>Continue to Donor Sign In</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         )}
 
