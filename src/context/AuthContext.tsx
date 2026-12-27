@@ -32,6 +32,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const PENDING_ROLE_KEY = 'lifelink_pending_role';
+const PENDING_PROFILE_KEY = 'lifelink_pending_profile';
 const HAS_CLERK_KEY = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
 function ClerkSync({
@@ -62,14 +63,25 @@ function ClerkSync({
           ? (localStorage.getItem(PENDING_ROLE_KEY) as UserRole | null)
           : null;
 
+      let pendingProfile: Record<string, any> | null = null;
+      if (typeof window !== 'undefined') {
+        try {
+          const raw = localStorage.getItem(PENDING_PROFILE_KEY);
+          if (raw) pendingProfile = JSON.parse(raw);
+        } catch {}
+      }
+
       const metaRole =
         (clerkUser.publicMetadata?.role as UserRole | undefined) ||
         (clerkUser.unsafeMetadata?.role as UserRole | undefined);
 
-      const resolvedRole: UserRole = metaRole || storedRole || 'recipient';
+      const resolvedRole: UserRole =
+        metaRole || (pendingProfile?.role as UserRole | undefined) || storedRole || 'recipient';
       const email = clerkUser.primaryEmailAddress?.emailAddress || '';
-      const phone = clerkUser.primaryPhoneNumber?.phoneNumber || '';
+      const phone =
+        pendingProfile?.phone || clerkUser.primaryPhoneNumber?.phoneNumber || '';
       const fullName =
+        pendingProfile?.full_name ||
         clerkUser.fullName ||
         [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(' ') ||
         email.split('@')[0] ||
@@ -89,11 +101,41 @@ function ClerkSync({
         updated_at: new Date().toISOString(),
       };
 
-      const donor =
+      const existingDonor =
         db.getDonorByUserId(clerkUser.id) ||
         (email ? db.getDonors().find((d) => d.email?.toLowerCase() === email.toLowerCase()) : undefined);
 
-      onSync(userObj, donor || null, false);
+      let resolvedDonor: Donor | null = existingDonor || null;
+
+      if (!resolvedDonor && resolvedRole === 'donor' && pendingProfile) {
+        resolvedDonor = {
+          id: `donor-${clerkUser.id}`,
+          user_id: clerkUser.id,
+          name: fullName,
+          email,
+          phone,
+          blood_group: pendingProfile.blood_group || 'O+',
+          city: pendingProfile.city || 'New Delhi',
+          area: pendingProfile.area || '',
+          pin_code: pendingProfile.pin_code || '',
+          date_of_birth: pendingProfile.date_of_birth || '',
+          gender: pendingProfile.gender || 'Prefer not to say',
+          availability: pendingProfile.availability || 'Available',
+          verification_status: 'Pending',
+          total_donations: 0,
+          rating: 5,
+          review_count: 0,
+          avg_response_time: '15 mins',
+          response_rate_percent: 100,
+          visibility: 'Public',
+          emergency_ready: true,
+          latitude: 28.6139,
+          longitude: 77.209,
+          updated_at: new Date().toISOString(),
+        };
+      }
+
+      onSync(userObj, resolvedDonor, false);
     } else {
       onSync(null, null, false);
     }
