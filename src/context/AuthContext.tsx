@@ -135,6 +135,40 @@ function ClerkSync({
         };
       }
 
+      if (
+        resolvedRole === 'recipient' &&
+        pendingProfile?.patient_name &&
+        pendingProfile?.hospital &&
+        typeof window !== 'undefined'
+      ) {
+        const syncKey = `lifelink_req_synced_${clerkUser.id}_${pendingProfile.patient_name}_${pendingProfile.required_date || ''}`;
+        if (!localStorage.getItem(syncKey)) {
+          try {
+            db.createBloodRequest({
+              requester_id: clerkUser.id,
+              requester_name: fullName,
+              requester_phone: phone,
+              requester_role: 'recipient',
+              patient_name: pendingProfile.patient_name,
+              blood_group: pendingProfile.blood_group || 'O+',
+              quantity_units: pendingProfile.quantity_units || 1,
+              required_by: pendingProfile.required_date
+                ? new Date(pendingProfile.required_date).toISOString()
+                : new Date(Date.now() + 86400000).toISOString(),
+              hospital: pendingProfile.hospital,
+              city: pendingProfile.city || 'New Delhi',
+              area: pendingProfile.area || pendingProfile.state || '',
+              pin_code: pendingProfile.pin_code || '',
+              urgency: pendingProfile.urgency || 'Urgent',
+              contact_number: phone,
+              notes: pendingProfile.notes || '',
+              is_emergency_sos: pendingProfile.urgency === 'Critical',
+            });
+            localStorage.setItem(syncKey, '1');
+          } catch {}
+        }
+      }
+
       onSync(userObj, resolvedDonor, false);
     } else {
       onSync(null, null, false);
