@@ -35,14 +35,13 @@ import {
   ChevronRight,
 } from 'lucide-react';
 
-const LIVE_RADAR_ITEMS = [
-  { hospital: 'AIIMS New Delhi', city: 'Delhi', group: 'B+', type: 'Platelets', time: '4m ago' },
-  { hospital: 'KEM Hospital', city: 'Mumbai', group: 'O-', type: 'Whole Blood', time: '11m ago' },
-  { hospital: 'Apollo Hospitals', city: 'Chennai', group: 'A+', type: 'Plasma', time: '18m ago' },
-  { hospital: 'Fortis Hospital', city: 'Bengaluru', group: 'AB-', type: 'Platelets', time: '25m ago' },
-  { hospital: 'Tata Memorial', city: 'Mumbai', group: 'O+', type: 'PRBC', time: '32m ago' },
-  { hospital: 'Safdarjung Hospital', city: 'Delhi', group: 'B-', type: 'Whole Blood', time: '39m ago' },
-];
+const LIVE_RADAR_ITEMS: Array<{
+  hospital: string;
+  city: string;
+  group: string;
+  type: string;
+  time: string;
+}> = [];
 
 export default function HomePage() {
   const router = useRouter();
@@ -76,7 +75,8 @@ export default function HomePage() {
   return (
     <div className="space-y-16 pb-20 overflow-hidden">
       
-      {/* 0. LIVE EMERGENCY SOS RADAR MARQUEE TICKER */}
+      {/* 0. LIVE EMERGENCY SOS RADAR MARQUEE TICKER (only shows real active requests) */}
+      {(recentRequests.length > 0 || LIVE_RADAR_ITEMS.length > 0) && (
       <div className="w-full bg-slate-950/90 dark:bg-black/90 backdrop-blur-md border-y border-red-900/30 py-2.5 overflow-hidden relative shadow-inner">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
           <div className="flex items-center space-x-2 shrink-0 pr-4 sm:pr-6 border-r border-slate-800 z-10 bg-slate-950/90 dark:bg-black/90">
@@ -93,7 +93,19 @@ export default function HomePage() {
           {/* Marquee ticker content */}
           <div className="overflow-hidden whitespace-nowrap pl-4 sm:pl-6 flex-1">
             <div className="animate-marquee flex items-center space-x-8">
-              {[...LIVE_RADAR_ITEMS, ...LIVE_RADAR_ITEMS].map((item, idx) => (
+              {[...recentRequests.map((r) => ({
+                hospital: r.hospital,
+                city: r.city,
+                group: r.blood_group,
+                type: r.urgency,
+                time: 'Active',
+              })), ...recentRequests.map((r) => ({
+                hospital: r.hospital,
+                city: r.city,
+                group: r.blood_group,
+                type: r.urgency,
+                time: 'Active',
+              }))].map((item, idx) => (
                 <Link
                   key={idx}
                   href={`/find-donor?bloodGroup=${encodeURIComponent(item.group)}&city=${encodeURIComponent(item.city)}`}
@@ -116,6 +128,7 @@ export default function HomePage() {
           </div>
         </div>
       </div>
+      )}
 
       {/* 1. HERO SECTION */}
       <section className="relative pt-6 sm:pt-12 pb-10 overflow-hidden">
@@ -347,26 +360,26 @@ export default function HomePage() {
             </form>
           </div>
 
-          {/* Modernized Floating Impact & Trust Metrics */}
+          {/* Live Platform Impact Metrics */}
           <AnimatedReveal staggerSelector=".metric-card" className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
             <div className="metric-card opacity-0 glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
               <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/80 text-medical-red flex items-center justify-center mx-auto mb-2">
                 <Users className="w-5 h-5" />
               </div>
               <span className="block text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                1,280+
+                {db.getDonors().length}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Verified Active Donors</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Registered Donors</span>
             </div>
 
             <div className="metric-card opacity-0 glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
               <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-2">
-                <ShieldCheck className="w-5 h-5" />
+                <Building2 className="w-5 h-5" />
               </div>
               <span className="block text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
-                98.4%
+                {db.getBloodBanks().length}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Coordination Success</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Blood Banks</span>
             </div>
 
             <div className="metric-card opacity-0 glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
@@ -374,9 +387,9 @@ export default function HomePage() {
                 <Zap className="w-5 h-5 fill-current animate-pulse" />
               </div>
               <span className="block text-2xl sm:text-3xl font-black text-medical-red tracking-tight">
-                &lt; 9 mins
+                {recentRequests.length}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Avg Emergency Response</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Active Requests</span>
             </div>
 
             <div className="metric-card opacity-0 glass-panel rounded-2xl p-4 sm:p-5 text-center shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 border border-slate-200/60 dark:border-white/10">
@@ -384,9 +397,9 @@ export default function HomePage() {
                 <Heart className="w-5 h-5 fill-current" />
               </div>
               <span className="block text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-                3,450+
+                {db.getDonationCamps().length}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Lives Saved Together</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Donation Camps</span>
             </div>
           </AnimatedReveal>
         </div>
@@ -419,11 +432,11 @@ export default function HomePage() {
                   <span>Blood Donation Drive</span>
                 </span>
                 <h3 className="text-lg sm:text-xl font-black uppercase text-white leading-snug">
-                  {nextCamp ? nextCamp.title : 'Community Health Center'}
+                  {nextCamp ? nextCamp.title : 'No Upcoming Drives Scheduled'}
                 </h3>
                 <p className="text-xs text-[#FFE8E8]/90 flex items-center gap-1.5 font-medium">
                   <Clock className="w-3.5 h-3.5 text-[#FFE8E8]" />
-                  <span>{nextCamp ? `${nextCamp.date} | ${nextCamp.time}` : 'Every Weekend | 10:00 AM'}</span>
+                  <span>{nextCamp ? `${nextCamp.date} | ${nextCamp.time}` : 'Check back soon for verified camps'}</span>
                 </p>
                 <p className="text-[11px] text-[#FFE8E8]/85 max-w-xs">
                   15 minutes is all that is needed to save someone&apos;s life.
@@ -446,25 +459,36 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="space-y-3">
-              {(recentRequests.length > 0 ? recentRequests : emergencyRequests).slice(0, 2).map((req) => (
-                <Link
-                  key={req.id}
-                  href={`/recipient/requests/${req.id}`}
-                  className="flex items-center justify-between gap-4 rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/25 dark:border-slate-800 px-5 py-4 shadow-sm hover:border-[#BB2B29] transition"
-                >
-                  <div className="space-y-1 min-w-0">
-                    <h3 className="text-sm sm:text-base font-extrabold text-[#530404] dark:text-white truncate">
-                      {req.hospital}
-                    </h3>
-                    <p className="text-xs font-semibold text-[#530404]/80 dark:text-slate-400">
-                      Blood Type : <span className="font-black text-[#BB2B29]">{req.blood_group}</span> • {req.city}
-                    </p>
-                  </div>
-                  <span className="shrink-0 px-4 py-1.5 rounded-full bg-[#BB2B29] text-white text-xs font-extrabold shadow-sm">
-                    {req.urgency}
-                  </span>
-                </Link>
-              ))}
+              {(recentRequests.length > 0 ? recentRequests : emergencyRequests).length === 0 ? (
+                <div className="rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-dashed border-[#530404]/30 dark:border-slate-700 px-6 py-8 text-center space-y-2">
+                  <p className="text-sm font-bold text-[#530404] dark:text-white">
+                    No active blood requests yet
+                  </p>
+                  <p className="text-xs text-[#530404]/75 dark:text-slate-400">
+                    Submit a real blood request via Emergency SOS or Patient / Recipient to alert donors.
+                  </p>
+                </div>
+              ) : (
+                (recentRequests.length > 0 ? recentRequests : emergencyRequests).slice(0, 2).map((req) => (
+                  <Link
+                    key={req.id}
+                    href={`/recipient/requests/${req.id}`}
+                    className="flex items-center justify-between gap-4 rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-[#530404]/25 dark:border-slate-800 px-5 py-4 shadow-sm hover:border-[#BB2B29] transition"
+                  >
+                    <div className="space-y-1 min-w-0">
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#530404] dark:text-white truncate">
+                        {req.hospital}
+                      </h3>
+                      <p className="text-xs font-semibold text-[#530404]/80 dark:text-slate-400">
+                        Blood Type : <span className="font-black text-[#BB2B29]">{req.blood_group}</span> • {req.city}
+                      </p>
+                    </div>
+                    <span className="shrink-0 px-4 py-1.5 rounded-full bg-[#BB2B29] text-white text-xs font-extrabold shadow-sm">
+                      {req.urgency}
+                    </span>
+                  </Link>
+                ))
+              )}
             </div>
           </div>
         </div>
@@ -685,11 +709,29 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredDonors.map((donor) => (
-            <DonorCard key={donor.id} donor={donor} />
-          ))}
-        </div>
+        {featuredDonors.length === 0 ? (
+          <div className="rounded-3xl bg-[#FFE8E8] dark:bg-slate-900 border border-dashed border-[#530404]/30 dark:border-slate-700 p-10 text-center space-y-3">
+            <p className="text-base font-black text-[#530404] dark:text-white">
+              No verified donors registered yet
+            </p>
+            <p className="text-xs text-[#530404]/75 dark:text-slate-400 max-w-md mx-auto">
+              Real voluntary donors will appear here as soon as they sign up and complete verification.
+            </p>
+            <Link
+              href="/auth?mode=register&role=donor"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white text-xs font-bold shadow-md transition"
+            >
+              <span>Become the First Donor</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredDonors.map((donor) => (
+              <DonorCard key={donor.id} donor={donor} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 6. HOW IT WORKS WORKFLOW */}

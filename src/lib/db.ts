@@ -51,111 +51,11 @@ interface DBState {
   donationCamps: DonationCamp[];
 }
 
-const DEFAULT_GRATITUDE_POSTS: GratitudePost[] = [
-  {
-    id: 'grat-1',
-    author_name: 'Ananya S.',
-    recipient_city: 'New Delhi',
-    hospital: 'AIIMS New Delhi',
-    blood_group: 'B+',
-    component: 'Platelets (PRP/SDP)',
-    units_received: 2,
-    donor_alias: 'LifeSaver Rahul',
-    patient_story:
-      'My 8-year-old nephew was admitted for severe dengue with rapidly dropping platelet counts. Within 40 minutes of our SOS request, two voluntary donors responded and reached the blood bank. Eternal gratitude to this community!',
-    likes: 42,
-    created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
-  },
-  {
-    id: 'grat-2',
-    author_name: 'Vikram K.',
-    recipient_city: 'Mumbai',
-    hospital: 'Tata Memorial Hospital',
-    blood_group: 'O-',
-    component: 'Packed Red Cells (PRBC)',
-    units_received: 3,
-    donor_alias: 'Hero Donor Sneha',
-    patient_story:
-      'Finding rare O- negative blood during urgent emergency cancer surgery felt impossible. A verified donor coordinated with our hospital intake in under an hour. You gave my mother a second life.',
-    likes: 67,
-    created_at: new Date(Date.now() - 86400000 * 4).toISOString(),
-  },
-  {
-    id: 'grat-3',
-    author_name: 'Pooja Deshmukh',
-    recipient_city: 'Pune',
-    hospital: 'Ruby Hall Clinic',
-    blood_group: 'A+',
-    component: 'Plasma (FFP)',
-    units_received: 2,
-    donor_alias: 'Donor Amit V.',
-    patient_story:
-      'Safe, anonymous coordination allowed us to focus completely on my father’s bypass surgery without the stress of blood shortages. Immense respect for selfless blood donors.',
-    likes: 35,
-    created_at: new Date(Date.now() - 86400000 * 7).toISOString(),
-  },
-];
+const DEFAULT_GRATITUDE_POSTS: GratitudePost[] = [];
 
-const DEFAULT_DONATION_CAMPS: DonationCamp[] = [
-  {
-    id: 'camp-1',
-    title: 'Mega Voluntary Blood Donation Drive 2026',
-    organizer: 'Rotary Club of Delhi Central & AIIMS',
-    city: 'New Delhi',
-    venue: 'Connaught Place Community Hall, Outer Circle, New Delhi',
-    date: new Date(Date.now() + 86400000 * 3).toISOString().split('T')[0],
-    time: '09:00 AM - 05:00 PM',
-    target_units: 250,
-    rsvp_count: 84,
-    contact_person: 'Dr. S. K. Mehra',
-    contact_phone: '+91 98112 34567',
-    created_at: new Date().toISOString(),
-  },
-  {
-    id: 'camp-2',
-    title: 'LifeSaver Weekend Blood Camp',
-    organizer: 'Indian Red Cross Society Maharashtra',
-    city: 'Mumbai',
-    venue: 'Bandra Reclamation Ground, Bandra West, Mumbai',
-    date: new Date(Date.now() + 86400000 * 5).toISOString().split('T')[0],
-    time: '10:00 AM - 06:00 PM',
-    target_units: 300,
-    rsvp_count: 142,
-    contact_person: 'Anil Deshmukh',
-    contact_phone: '+91 98205 67890',
-    created_at: new Date().toISOString(),
-  },
-  {
-    id: 'camp-3',
-    title: 'Techies Save Lives: IT Corridor Drive',
-    organizer: 'Lions Club Bengaluru & Narayana Hrudayalaya',
-    city: 'Bengaluru',
-    venue: 'Whitefield Community Amphitheatre, Bengaluru',
-    date: new Date(Date.now() + 86400000 * 7).toISOString().split('T')[0],
-    time: '09:30 AM - 04:30 PM',
-    target_units: 200,
-    rsvp_count: 67,
-    contact_person: 'Pooja Hegde',
-    contact_phone: '+91 98450 12345',
-    created_at: new Date().toISOString(),
-  },
-  {
-    id: 'camp-4',
-    title: 'Pune Youth Blood Donation Festival',
-    organizer: 'Savitribai Phule Pune Univ & KEM Hospital',
-    city: 'Pune',
-    venue: 'KEM Hospital Auditorium, Rasta Peth, Pune',
-    date: new Date(Date.now() + 86400000 * 9).toISOString().split('T')[0],
-    time: '08:30 AM - 03:30 PM',
-    target_units: 150,
-    rsvp_count: 53,
-    contact_person: 'Nitin Kadam',
-    contact_phone: '+91 98230 98765',
-    created_at: new Date().toISOString(),
-  },
-];
+const DEFAULT_DONATION_CAMPS: DonationCamp[] = [];
 
-const STORAGE_KEY = 'blood_donor_platform_db_v2';
+const STORAGE_KEY = 'lifelink_db_v3_clean';
 
 class DatabaseEngine {
   private state: DBState;
@@ -181,10 +81,10 @@ class DatabaseEngine {
     }
     return {
       users: [],
-      donors: [...SEED_DONORS],
+      donors: [],
       bloodRequests: [],
       donorRequests: [],
-      bloodBanks: [...SEED_BLOOD_BANKS],
+      bloodBanks: [],
       notifications: [],
       favorites: [],
       verificationDocuments: [],
@@ -193,8 +93,8 @@ class DatabaseEngine {
       donationHistory: [],
       auditLogs: [],
       chatMessages: [],
-      gratitudePosts: [...DEFAULT_GRATITUDE_POSTS],
-      donationCamps: [...DEFAULT_DONATION_CAMPS],
+      gratitudePosts: [],
+      donationCamps: [],
     };
   }
 
