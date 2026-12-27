@@ -16,6 +16,9 @@ import {
   ArrowLeft,
   CheckCircle2,
   AlertCircle,
+  Upload,
+  FileText,
+  X,
 } from 'lucide-react';
 import { ALL_BLOOD_GROUPS } from '@/lib/compatibility';
 import { ALL_INDIA_STATES, getCitiesForState } from '@/lib/indiaLocations';
@@ -48,6 +51,8 @@ export interface PendingProfile {
   hospital?: string;
   urgency?: UrgencyLevel;
   notes?: string;
+  prescription_file_name?: string;
+  prescription_file_url?: string;
 }
 
 const inputCls = (hasError?: boolean) =>
@@ -130,6 +135,35 @@ function AuthContent() {
   const [hospital, setHospital] = useState('');
   const [urgency, setUrgency] = useState<UrgencyLevel>('Urgent');
   const [notes, setNotes] = useState('');
+  const [requestFormFileName, setRequestFormFileName] = useState('');
+  const [requestFormFileUrl, setRequestFormFileUrl] = useState('');
+  const [isDraggingForm, setIsDraggingForm] = useState(false);
+
+  const handleRequestFormFile = (file: File | null) => {
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) {
+      setErrors((prev) => ({ ...prev, request_form: 'File must be smaller than 3 MB.' }));
+      return;
+    }
+    const allowed = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type)) {
+      setErrors((prev) => ({ ...prev, request_form: 'Upload a PDF, JPG, PNG, or WEBP file.' }));
+      return;
+    }
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next.request_form;
+      return next;
+    });
+    setRequestFormFileName(file.name);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setRequestFormFileUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   const availableCities = state ? getCitiesForState(state) : [];
 
@@ -212,6 +246,8 @@ function AuthContent() {
             hospital: hospital.trim(),
             urgency,
             notes: notes.trim(),
+            prescription_file_name: requestFormFileName || undefined,
+            prescription_file_url: requestFormFileUrl || undefined,
           }),
     };
 
@@ -614,6 +650,93 @@ function AuthContent() {
                     placeholder="e.g. Scheduled surgery, cross-matching requested."
                     className={`${inputCls()} resize-none`}
                   />
+                </div>
+
+                {/* Drag & Drop / Upload Blood Request Form */}
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-300">
+                    Upload Blood Request Form (Optional)
+                  </label>
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setIsDraggingForm(true);
+                    }}
+                    onDragLeave={() => setIsDraggingForm(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setIsDraggingForm(false);
+                      handleRequestFormFile(e.dataTransfer.files?.[0] || null);
+                    }}
+                    className={`relative rounded-2xl border-2 border-dashed p-5 text-center transition ${
+                      isDraggingForm
+                        ? 'border-[#BB2B29] bg-[#FFE8E8]/80 dark:bg-red-950/30'
+                        : 'border-[#530404]/25 dark:border-slate-700 bg-[#FFF4F4]/60 dark:bg-slate-800/50 hover:border-[#BB2B29]'
+                    }`}
+                  >
+                    {requestFormFileName ? (
+                      <div className="flex items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-xl p-3 border border-[#530404]/15 dark:border-slate-700">
+                        <div className="flex items-center gap-3 min-w-0">
+                          {requestFormFileUrl.startsWith('data:image/') ? (
+                            <img
+                              src={requestFormFileUrl}
+                              alt="Blood request form preview"
+                              className="w-12 h-12 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                            />
+                          ) : (
+                            <div className="w-10 h-10 rounded-lg bg-[#FFE8E8] dark:bg-red-950/60 text-[#BB2B29] flex items-center justify-center shrink-0">
+                              <FileText className="w-5 h-5" />
+                            </div>
+                          )}
+                          <div className="text-left min-w-0">
+                            <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                              {requestFormFileName}
+                            </p>
+                            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                              Ready to attach
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setRequestFormFileName('');
+                            setRequestFormFileUrl('');
+                          }}
+                          className="p-1.5 rounded-full text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
+                          aria-label="Remove uploaded file"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <label className="cursor-pointer flex flex-col items-center gap-2">
+                        <div className="w-11 h-11 rounded-2xl bg-[#FFE8E8] dark:bg-red-950/60 text-[#BB2B29] flex items-center justify-center">
+                          <Upload className="w-5 h-5" />
+                        </div>
+                        <div className="space-y-0.5">
+                          <p className="text-xs font-bold text-[#530404] dark:text-white">
+                            Drag &amp; drop blood request form here, or{' '}
+                            <span className="text-[#BB2B29] underline">browse</span>
+                          </p>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            Hospital requisition slip / prescription (PDF, JPG, PNG — max 3 MB)
+                          </p>
+                        </div>
+                        <input
+                          type="file"
+                          accept=".pdf,image/jpeg,image/png,image/webp"
+                          onChange={(e) => handleRequestFormFile(e.target.files?.[0] || null)}
+                          className="hidden"
+                        />
+                      </label>
+                    )}
+                  </div>
+                  {errors.request_form && (
+                    <p className="text-[11px] text-red-500 flex items-center gap-1">
+                      <AlertCircle className="w-3 h-3" /> {errors.request_form}
+                    </p>
+                  )}
                 </div>
               </>
             )}

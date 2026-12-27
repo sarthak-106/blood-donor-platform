@@ -162,6 +162,8 @@ function ClerkSync({
               urgency: pendingProfile.urgency || 'Urgent',
               contact_number: phone,
               notes: pendingProfile.notes || '',
+              prescription_file_name: pendingProfile.prescription_file_name || undefined,
+              prescription_file_url: pendingProfile.prescription_file_url || undefined,
               is_emergency_sos: pendingProfile.urgency === 'Critical',
             });
             localStorage.setItem(syncKey, '1');
