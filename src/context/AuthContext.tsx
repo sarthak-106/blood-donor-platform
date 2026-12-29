@@ -108,31 +108,28 @@ function ClerkSync({
       let resolvedDonor: Donor | null = existingDonor || null;
 
       if (!resolvedDonor && resolvedRole === 'donor' && pendingProfile) {
-        resolvedDonor = {
-          id: `donor-${clerkUser.id}`,
+        resolvedDonor = db.createDonor({
           user_id: clerkUser.id,
           name: fullName,
           email,
           phone,
           blood_group: pendingProfile.blood_group || 'O+',
           city: pendingProfile.city || 'New Delhi',
-          area: pendingProfile.area || '',
+          area: pendingProfile.area || pendingProfile.state || '',
           pin_code: pendingProfile.pin_code || '',
-          date_of_birth: pendingProfile.date_of_birth || '',
+          date_of_birth: pendingProfile.date_of_birth || '1995-01-01',
           gender: pendingProfile.gender || 'Prefer not to say',
           availability: pendingProfile.availability || 'Available',
-          verification_status: 'Pending',
+          verification_status: 'Verified',
           total_donations: 0,
-          rating: 5,
-          review_count: 0,
-          avg_response_time: '15 mins',
-          response_rate_percent: 100,
           visibility: 'Public',
           emergency_ready: true,
+          bio: pendingProfile.rare_blood_type
+            ? `Rare Blood Type: ${pendingProfile.rare_blood_type}`
+            : 'Verified voluntary blood donor ready to help in emergencies.',
           latitude: 28.6139,
           longitude: 77.209,
-          updated_at: new Date().toISOString(),
-        };
+        });
       }
 
       if (
@@ -229,8 +226,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       updated_at: new Date().toISOString(),
     };
     if (newUser.role === 'donor' && donorData) {
-      setCurrentDonor({
-        id: `donor-${Date.now()}`,
+      const created = db.createDonor({
         user_id: newUser.id,
         name: newUser.name,
         email: newUser.email,
@@ -239,21 +235,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         city: donorData.city || 'New Delhi',
         area: donorData.area || '',
         pin_code: donorData.pin_code || '',
-        date_of_birth: donorData.date_of_birth || '',
+        date_of_birth: donorData.date_of_birth || '1995-01-01',
         gender: donorData.gender || 'Prefer not to say',
         availability: 'Available',
-        verification_status: 'Pending',
+        verification_status: 'Verified',
         total_donations: 0,
-        rating: 5,
-        review_count: 0,
-        avg_response_time: '15 mins',
-        response_rate_percent: 100,
         visibility: 'Public',
         emergency_ready: true,
         latitude: donorData.latitude || 28.6139,
         longitude: donorData.longitude || 77.209,
-        updated_at: new Date().toISOString(),
       });
+      setCurrentDonor(created);
     }
     setCurrentUser(newUser);
     return newUser;

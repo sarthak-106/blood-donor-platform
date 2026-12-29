@@ -10,6 +10,7 @@ import { DonorCard } from '@/components/donors/DonorCard';
 import { DonorMapPreview } from '@/components/donors/DonorMapPreview';
 import { DirectRequestModal } from '@/components/donors/DirectRequestModal';
 import { db } from '@/lib/db';
+import { useAuth } from '@/context/AuthContext';
 import {
   Search,
   Filter,
@@ -27,6 +28,7 @@ import {
 
 function FindDonorContent() {
   const searchParams = useSearchParams();
+  const { currentDonor } = useAuth();
 
   const initialBloodGroup = (searchParams.get('bloodGroup') as BloodGroup) || 'All';
   const initialState = searchParams.get('state') || 'All States';
@@ -62,7 +64,7 @@ function FindDonorContent() {
   useEffect(() => {
     document.title = 'Find Verified Blood Donors | LifeLink';
     refreshDonors();
-  }, []);
+  }, [currentDonor]);
 
   const handleUseGps = () => {
     if (!navigator.geolocation) {
