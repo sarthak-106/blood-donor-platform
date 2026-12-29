@@ -107,24 +107,24 @@ function ClerkSync({
 
       let resolvedDonor: Donor | null = existingDonor || null;
 
-      if (!resolvedDonor && resolvedRole === 'donor' && pendingProfile) {
+      if (!resolvedDonor && resolvedRole === 'donor') {
         resolvedDonor = db.createDonor({
           user_id: clerkUser.id,
           name: fullName,
           email,
           phone,
-          blood_group: pendingProfile.blood_group || 'O+',
-          city: pendingProfile.city || 'New Delhi',
-          area: pendingProfile.area || pendingProfile.state || '',
-          pin_code: pendingProfile.pin_code || '',
-          date_of_birth: pendingProfile.date_of_birth || '1995-01-01',
-          gender: pendingProfile.gender || 'Prefer not to say',
-          availability: pendingProfile.availability || 'Available',
+          blood_group: pendingProfile?.blood_group || 'O+',
+          city: pendingProfile?.city || 'New Delhi',
+          area: pendingProfile?.area || pendingProfile?.state || '',
+          pin_code: pendingProfile?.pin_code || '',
+          date_of_birth: pendingProfile?.date_of_birth || '1995-01-01',
+          gender: pendingProfile?.gender || 'Prefer not to say',
+          availability: pendingProfile?.availability || 'Available',
           verification_status: 'Verified',
           total_donations: 0,
           visibility: 'Public',
           emergency_ready: true,
-          bio: pendingProfile.rare_blood_type
+          bio: pendingProfile?.rare_blood_type
             ? `Rare Blood Type: ${pendingProfile.rare_blood_type}`
             : 'Verified voluntary blood donor ready to help in emergencies.',
           latitude: 28.6139,

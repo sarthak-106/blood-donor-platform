@@ -26,7 +26,7 @@ import {
 export default function DonorProfileSettingsPage() {
   const router = useRouter();
   const { currentDonor, currentUser, logout, refreshUserData } = useAuth();
-  const donor = currentDonor || db.getDonorById('donor-1');
+  const donor = currentDonor;
 
   const [name, setName] = useState('');
   const [bloodGroup, setBloodGroup] = useState<BloodGroup>('O-');
@@ -66,12 +66,33 @@ export default function DonorProfileSettingsPage() {
       setBio(donor.bio || '');
       setEmergencyReady(donor.emergency_ready);
       setVisibility(donor.visibility);
+    } else if (currentUser) {
+      setName(currentUser.name || '');
     }
-  }, [donor]);
+  }, [donor, currentUser]);
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!donor) return;
+    if (!donor) {
+      db.createDonor({
+        user_id: currentUser?.id || `user-${Date.now()}`,
+        name: name || currentUser?.name || 'Anonymous Donor',
+        email: currentUser?.email || '',
+        phone: currentUser?.phone || '',
+        blood_group: bloodGroup,
+        city: city || 'New Delhi',
+        area,
+        pin_code: pinCode,
+        bio,
+        emergency_ready: emergencyReady,
+        visibility,
+        verification_status: 'Verified',
+      });
+      refreshUserData();
+      setIsSaved(true);
+      setTimeout(() => setIsSaved(false), 3000);
+      return;
+    }
 
     db.updateDonor(donor.id, {
       name,
