@@ -191,58 +191,35 @@ export const Navbar: React.FC = () => {
                 </div>
               </Link>
 
-              {/* Portal Dashboard Quick Link if Logged In */}
-              {currentUser && (
-                <Link
-                  href={
-                    currentUser.role === 'admin'
-                      ? '/admin/dashboard'
-                      : currentUser.role === 'donor'
-                      ? '/donor/dashboard'
-                      : '/recipient/dashboard'
-                  }
-                  className={`px-2.5 py-2 rounded-lg text-[13px] font-bold whitespace-nowrap shrink-0 transition-colors ${
-                    pathname.startsWith('/recipient') ||
-                    pathname.startsWith('/donor') ||
-                    pathname.startsWith('/admin')
-                      ? 'text-white bg-medical-red shadow-sm'
-                      : 'text-medical-red hover:bg-red-50 dark:hover:bg-red-950/30'
-                  }`}
-                >
-                  <div className="flex items-center space-x-1.5">
-                    <Shield className="w-3.5 h-3.5 shrink-0" />
-                    <span className="capitalize">{currentUser.role} Portal</span>
-                  </div>
-                </Link>
-              )}
+              {/* Portal Dashboard Quick Link kept in user badge on the right to prevent navbar overflow */}
             </nav>
 
             {/* Right Controls & User Persona */}
-            <div className="flex items-center space-x-2 shrink-0">
+            <div className="flex items-center space-x-1.5 shrink-0">
               
               {/* Emergency SOS Quick Button */}
               <Link
                 href="/recipient/emergency-sos"
-                className="hidden sm:inline-flex items-center space-x-1.5 bg-[#BB2B29] hover:bg-[#9E2220] text-white text-xs font-bold px-4 py-2 rounded-full shadow-md shadow-[#530404]/25 transition-all hover:scale-105"
+                className="hidden sm:inline-flex items-center space-x-1 bg-[#BB2B29] hover:bg-[#9E2220] text-white text-[11px] font-bold px-3 py-1.5 rounded-full shadow-md shadow-[#530404]/25 transition-all hover:scale-105 whitespace-nowrap shrink-0"
               >
-                <Zap className="w-4 h-4 fill-current animate-pulse" />
+                <Zap className="w-3.5 h-3.5 fill-current animate-pulse shrink-0" />
                 <span>{t('emergencySos')}</span>
               </Link>
 
               {/* Dedicated Sign In Button for Guests */}
               {!currentUser ? (
-                <div className="flex items-center">
+                <div className="flex items-center shrink-0">
                   <Link
                     href="/auth"
-                    className="inline-flex items-center space-x-1.5 bg-[#FFE8E8] dark:bg-slate-800 text-[#530404] dark:text-white hover:bg-[#ECA0A0]/40 dark:hover:bg-red-950/40 border border-[#530404]/30 dark:border-slate-700 text-xs font-bold px-4 py-2 rounded-full transition shadow-sm"
+                    className="inline-flex items-center space-x-1.5 bg-[#FFE8E8] dark:bg-slate-800 text-[#530404] dark:text-white hover:bg-[#ECA0A0]/40 dark:hover:bg-red-950/40 border border-[#530404]/30 dark:border-slate-700 text-xs font-bold px-3.5 py-1.5 rounded-full transition shadow-sm whitespace-nowrap"
                   >
-                    <User className="w-3.5 h-3.5 text-[#BB2B29]" />
+                    <User className="w-3.5 h-3.5 text-[#BB2B29] shrink-0" />
                     <span>{t('signIn')}</span>
                   </Link>
                 </div>
               ) : (
-                /* Authenticated User Display */
-                <div className="flex items-center space-x-2">
+                /* Authenticated User Display (compact so Language & Theme always fit) */
+                <div className="flex items-center space-x-1.5 shrink-0">
                   <Link
                     href={
                       currentUser.role === 'admin'
@@ -251,16 +228,20 @@ export const Navbar: React.FC = () => {
                         ? '/donor/dashboard'
                         : '/recipient/dashboard'
                     }
-                    className="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-[#530404]/25 dark:border-slate-700 hover:border-[#BB2B29] bg-[#FFE8E8] dark:bg-slate-800 text-xs transition"
+                    className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-full border border-[#530404]/25 dark:border-slate-700 hover:border-[#BB2B29] bg-[#FFE8E8] dark:bg-slate-800 text-[11px] font-bold text-[#530404] dark:text-slate-200 transition whitespace-nowrap shrink-0"
+                    title={`${currentUser.name} (${currentUser.role} Portal)`}
                   >
-                    <div className="text-left hidden md:block">
-                      <span className="font-semibold text-[#530404] dark:text-slate-200 block text-[11px] leading-tight">
-                        {currentUser.name}
-                      </span>
-                      <span className="text-[9px] text-[#BB2B29] dark:text-slate-400 capitalize font-bold">{currentUser.role}</span>
-                    </div>
+                    <Shield className="w-3.5 h-3.5 text-[#BB2B29] shrink-0" />
+                    <span className="capitalize hidden sm:inline">
+                      {currentUser.role}
+                    </span>
+                    <span className="max-w-[90px] truncate hidden 2xl:inline text-slate-500 dark:text-slate-400 font-medium">
+                      • {currentUser.name}
+                    </span>
                   </Link>
-                  <UserButton />
+                  <div className="shrink-0 flex items-center">
+                    <UserButton />
+                  </div>
                 </div>
               )}
 
@@ -352,12 +333,12 @@ export const Navbar: React.FC = () => {
               </div>
 
               {/* Language Selector Dropdown */}
-              <div className="relative">
+              <div className="relative shrink-0">
                 <select
                   value={language}
                   aria-label="Select Language"
                   onChange={(e) => setLanguage(e.target.value as any)}
-                  className="appearance-none bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold pl-7 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-medical-red cursor-pointer"
+                  className="appearance-none bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold pl-6 pr-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-medical-red cursor-pointer max-w-[92px]"
                   title="Change Language / भाषा बदलें"
                 >
                   {LANGUAGE_OPTIONS.map((opt) => (
@@ -366,16 +347,16 @@ export const Navbar: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <Globe className="w-3.5 h-3.5 text-slate-500 absolute left-2 top-2.5 pointer-events-none" />
+                <Globe className="w-3.5 h-3.5 text-slate-500 absolute left-1.5 top-2 pointer-events-none" />
               </div>
 
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0"
                 title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
               >
-                {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5 text-amber-400" />}
+                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
               </button>
 
               {/* Mobile Menu Trigger */}
