@@ -17,6 +17,10 @@ import {
   ArrowLeft,
   Zap,
   Phone,
+  FileText,
+  Eye,
+  X,
+  Download,
 } from 'lucide-react';
 import { formatDate, formatTimeAgo, getUrgencyBadgeStyle } from '@/lib/utils';
 import confetti from 'canvas-confetti';
@@ -30,6 +34,7 @@ export default function DonorIncomingRequestsPage() {
   const [responseNote, setResponseNote] = useState('');
   const [declineReason, setDeclineReason] = useState('Unavailable due to travel/work');
   const [actionType, setActionType] = useState<'accept' | 'decline'>('accept');
+  const [previewDoc, setPreviewDoc] = useState<{ name: string; url: string } | null>(null);
 
   const donor = currentDonor || db.getDonorById('donor-1');
 
@@ -188,6 +193,32 @@ export default function DonorIncomingRequestsPage() {
                       "{req.notes}"
                     </p>
                   )}
+
+                  {req.prescription_file_name && (
+                    <div className="pt-1 flex flex-wrap items-center gap-2">
+                      {req.prescription_file_url?.startsWith('data:image/') && (
+                        <img
+                          src={req.prescription_file_url}
+                          alt={req.prescription_file_name}
+                          className="w-10 h-10 rounded-lg object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                        />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewDoc({
+                            name: req.prescription_file_name || 'Blood Request Form',
+                            url: req.prescription_file_url || '',
+                          })
+                        }
+                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-[#FFE8E8] dark:bg-red-950/50 text-[#530404] dark:text-red-300 border border-[#530404]/20 dark:border-red-800 text-[11px] font-bold hover:border-[#BB2B29] transition"
+                      >
+                        <FileText className="w-3.5 h-3.5 text-[#BB2B29]" />
+                        <span className="max-w-[200px] truncate">{req.prescription_file_name}</span>
+                        <Eye className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {/* Accept / Decline CTA Buttons */}
@@ -212,6 +243,70 @@ export default function DonorIncomingRequestsPage() {
           })
         )}
       </div>
+
+      {/* Blood Request Form Preview Modal */}
+      {previewDoc && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-5 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 min-w-0">
+                <FileText className="w-5 h-5 text-[#BB2B29] shrink-0" />
+                <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                  {previewDoc.name}
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewDoc(null)}
+                className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
+                aria-label="Close preview"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {previewDoc.url ? (
+              previewDoc.url.startsWith('data:image/') ? (
+                <img
+                  src={previewDoc.url}
+                  alt={previewDoc.name}
+                  className="w-full max-h-[60vh] object-contain rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                />
+              ) : (
+                <div className="p-8 rounded-2xl bg-slate-50 dark:bg-slate-800 text-center space-y-3">
+                  <FileText className="w-10 h-10 text-[#BB2B29] mx-auto" />
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    Uploaded PDF / Document: <strong>{previewDoc.name}</strong>
+                  </p>
+                  <a
+                    href={previewDoc.url}
+                    download={previewDoc.name}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#BB2B29] text-white text-xs font-bold hover:bg-[#9E2220] transition"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download Form</span>
+                  </a>
+                </div>
+              )
+            ) : (
+              <p className="text-xs text-slate-500 text-center py-6">
+                No preview file data attached.
+              </p>
+            )}
+            {previewDoc.url && previewDoc.url.startsWith('data:image/') && (
+              <div className="flex justify-end">
+                <a
+                  href={previewDoc.url}
+                  download={previewDoc.name}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#BB2B29] text-white text-xs font-bold hover:bg-[#9E2220] transition"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Form</span>
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Response Action Modal */}
       {respondingReqId && (

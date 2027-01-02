@@ -38,6 +38,8 @@ export default function RequestDetailsPage({ params }: { params: Promise<{ id: s
 
   const [request, setRequest] = useState<BloodRequest | null>(null);
   const [donorResponses, setDonorResponses] = useState<DonorRequest[]>([]);
+  const [showTrackPopup, setShowTrackPopup] = useState(false);
+  const [popupDismissed, setPopupDismissed] = useState(false);
 
   const refreshData = () => {
     const foundReq = db.getBloodRequestById(requestId);
@@ -112,6 +114,22 @@ export default function RequestDetailsPage({ params }: { params: Promise<{ id: s
     request.status === 'In Progress' ||
     Boolean(request.accepted_donors_count && request.accepted_donors_count > 0) ||
     Boolean(acceptedDonorResponse);
+
+  useEffect(() => {
+    if (isDonorAcceptedOrInProgress && !popupDismissed) {
+      setShowTrackPopup(true);
+    }
+  }, [isDonorAcceptedOrInProgress, popupDismissed]);
+
+  const acceptedDonorName =
+    activeDonor?.name || acceptedDonorResponse?.donor_name || 'Verified Donor';
+  const acceptedDonorPhone = activeDonor?.phone || '';
+  const acceptedDonorEmail = activeDonor?.email || '';
+  const acceptedDonorBloodGroup = activeDonor?.blood_group || request.blood_group;
+  const acceptedDonorLocation = activeDonor
+    ? [activeDonor.area, activeDonor.city].filter(Boolean).join(', ')
+    : request.city;
+  const acceptedDonorEta = acceptedDonorResponse?.eta || 'On the way';
 
   const handleUpdateStatus = (newStatus: RequestStatus) => {
     db.updateBloodRequestStatus(request.id, newStatus);
@@ -308,49 +326,163 @@ export default function RequestDetailsPage({ params }: { params: Promise<{ id: s
           </div>
         </div>
 
-        {/* Demo Accepted Donor Showcase */}
-        <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">
-              A
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="font-bold text-slate-900 dark:text-white text-sm">
-                  Amina Al-Mansoor
-                </span>
-                <BloodGroupBadge bloodGroup="B+" size="sm" />
-                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold">
-                  ACCEPTED REQUEST
-                </span>
+        {/* Accepted Donor Personal Info & Track Action */}
+        {isDonorAcceptedOrInProgress ? (
+          <div className="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start space-x-3">
+              <div className="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black shrink-0">
+                {acceptedDonorName.charAt(0).toUpperCase()}
               </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 block">
-                Estimated Arrival: ~45 mins • Coordinating with {request.hospital}
-              </span>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-slate-900 dark:text-white text-sm">
+                    {acceptedDonorName}
+                  </span>
+                  <BloodGroupBadge bloodGroup={acceptedDonorBloodGroup} size="sm" />
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold">
+                    ACCEPTED REQUEST
+                  </span>
+                </div>
+                <span className="text-xs text-slate-600 dark:text-slate-300 block">
+                  Location: {acceptedDonorLocation} • ETA: {acceptedDonorEta}
+                </span>
+                {acceptedDonorEmail && (
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                    Email: {acceptedDonorEmail}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setPopupDismissed(false);
+                  setShowTrackPopup(true);
+                }}
+                className="px-4 py-2 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-bold text-xs shadow transition flex items-center space-x-1.5"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Track the Donor</span>
+              </button>
+              {acceptedDonorPhone && (
+                <a
+                  href={`tel:${acceptedDonorPhone}`}
+                  className="px-4 py-2 rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 font-bold text-xs shadow transition flex items-center justify-center space-x-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Call {acceptedDonorPhone}</span>
+                </a>
+              )}
             </div>
           </div>
-
-          <a
-            href="tel:+15554328765"
-            className="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 font-bold text-xs shadow transition flex items-center justify-center space-x-1.5"
-          >
-            <Phone className="w-3.5 h-3.5" />
-            <span>Call Donor</span>
-          </a>
-        </div>
+        ) : (
+          <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">
+            Waiting for a matching voluntary donor to accept this request. Once accepted, you will get a <strong>&ldquo;Track the Donor&rdquo;</strong> popup with their live Google Maps location and contact details.
+          </div>
+        )}
       </div>
+
+      {/* Automatic "Track the Donor" Popup Modal */}
+      {isDonorAcceptedOrInProgress && showTrackPopup && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-[#BB2B29]/40 shadow-2xl space-y-5 animate-fadeIn">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center space-x-3">
+                <div className="w-11 h-11 rounded-2xl bg-[#FFE8E8] dark:bg-red-950/60 text-[#BB2B29] flex items-center justify-center shrink-0">
+                  <MapPin className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    Donor Accepted Your Request
+                  </span>
+                  <h3 className="text-lg font-black text-[#530404] dark:text-white">
+                    Track the Donor
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowTrackPopup(false);
+                  setPopupDismissed(true);
+                }}
+                className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
+                aria-label="Close popup"
+              >
+                <XCircle className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Donor Personal Information */}
+            <div className="p-4 rounded-2xl bg-[#FFF4F4] dark:bg-slate-800/70 border border-[#530404]/15 dark:border-slate-700 space-y-2 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-sm text-[#530404] dark:text-white">
+                  {acceptedDonorName}
+                </span>
+                <BloodGroupBadge bloodGroup={acceptedDonorBloodGroup} size="sm" />
+              </div>
+              <p className="text-slate-600 dark:text-slate-300">
+                <strong>Location:</strong> {acceptedDonorLocation}
+              </p>
+              <p className="text-slate-600 dark:text-slate-300">
+                <strong>ETA:</strong> {acceptedDonorEta}
+              </p>
+              {acceptedDonorPhone && (
+                <p className="text-slate-600 dark:text-slate-300">
+                  <strong>Phone:</strong> {acceptedDonorPhone}
+                </p>
+              )}
+              {acceptedDonorEmail && (
+                <p className="text-slate-600 dark:text-slate-300">
+                  <strong>Email:</strong> {acceptedDonorEmail}
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowTrackPopup(false);
+                  setPopupDismissed(true);
+                  document
+                    .getElementById('live-donor-tracking-map')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }}
+                className="flex-1 py-3 px-4 rounded-full bg-[#BB2B29] hover:bg-[#9E2220] text-white font-black text-xs shadow-lg transition flex items-center justify-center gap-1.5"
+              >
+                <MapPin className="w-4 h-4" />
+                <span>View Live Location</span>
+              </button>
+              {acceptedDonorPhone && (
+                <a
+                  href={`tel:${acceptedDonorPhone}`}
+                  className="py-3 px-4 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Call</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Live Donor Transit Tracking Map (Powered by Google Maps Platform) */}
       {isDonorAcceptedOrInProgress && (
-        <DonorLiveTrackingMap
-          requestId={request.id}
-          donorName={activeDonor?.name || acceptedDonorResponse?.donor_name || 'Amina Al-Mansoor'}
-          donorBloodGroup={activeDonor?.blood_group || request.blood_group}
-          donorPhone={activeDonor?.phone || '+91 98765 43210'}
-          hospitalName={request.hospital}
-          hospitalCity={request.city}
-          initialEta={acceptedDonorResponse?.eta || '20-30 mins'}
-        />
+        <div id="live-donor-tracking-map">
+          <DonorLiveTrackingMap
+            requestId={request.id}
+            donorName={acceptedDonorName}
+            donorBloodGroup={acceptedDonorBloodGroup}
+            donorPhone={acceptedDonorPhone || 'Not provided'}
+            hospitalName={request.hospital}
+            hospitalCity={request.city}
+            initialEta={acceptedDonorEta}
+          />
+        </div>
       )}
 
       {/* Anonymous Coordination Chat Box */}
